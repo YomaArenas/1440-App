@@ -81,3 +81,20 @@
 - **Cierre del día:** muestra "Importantes: X de Y", deja marcar/mover/cancelar cada tarea pendiente, y "Pasar pendientes a mañana" mueve bloques y tareas.
 - Bloques: botón "→ Mañana" en el editor (el bloque cambia de día, conserva su hora).
 - Móvil: orden Para hoy → Lo importante → Mi día → Ahora (arriba si hay cronómetro corriendo) → minutos del día → Otras cosas → Semana → Metas.
+
+## v5.0 · Semana, metas ↔ tareas y menú Más (Etapas 2 y 3)
+
+**Plan de la semana (Mi semana)**
+- Muestra los 7 días (lun–dom) con bloques y tareas/recordatorios. Se puede avanzar hasta 3 semanas; no se navega a semanas pasadas en este tablero (el análisis de semanas pasadas sigue abajo).
+- Mover un ítem a otro día: botón ↦ (todos los dispositivos) o arrastrar (computador). Conserva su hora y duración. Solo se puede mover a hoy o días futuros; un bloque ya hecho no se mueve.
+- Si al mover un bloque se cruza con otro del día destino, se mueve igual pero se avisa con el nombre del bloque con el que choca.
+- Al ver un día futuro sin bloques, se le copia la plantilla de ese día de la semana (igual que al navegar con ‹ › en Inicio).
+- Botón ＋ en cada día crea una tarea para ese día.
+
+**Metas ↔ tareas**
+- Una tarea puede ligarse a una meta (no hábito). La meta muestra hasta 4 tareas pendientes ligadas, cuántas van hechas y un botón "＋ Tarea para esta meta".
+- Si la meta es de tipo "contar" (count), completar una tarea ligada suma 1 al avance automáticamente; desmarcarla lo quita (se identifica con la nota `tk:<id>`).
+- Los hábitos se muestran en su propio bloque "🌱 Hábitos" arriba de Metas (con días de la semana y racha), ya no repetidos dentro de las áreas.
+
+**Menú**
+- En escritorio, Timeline, Áreas, Proyectos, Análisis e Historial quedan dentro del grupo plegable "Más" (se abre solo al entrar a una de esas páginas). Inicio, Metas y Mi semana siguen visibles. En móvil ya estaban bajo "Más".
