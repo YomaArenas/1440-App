@@ -168,3 +168,8 @@
 - **Sin espacio muerto:** el Inicio usa todo el alto de la pantalla; el calendario de Mi día se estira hasta llenar su tarjeta y ajusta el alto de las horas a ese espacio. Registro manual y el resto del centro quedan siempre visibles.
 - **Anotar:** la caja es de 2 líneas y crece hasta 3. Enter guarda; Shift+Enter hace un salto de línea (al guardar se une como un solo texto).
 - **Otras cosas que estás haciendo (escritorio):** áreas y proyectos como cápsulas compactas, con borde fino y sin relleno, para que llamen menos la atención.
+
+## v7.3 · Colores en Mi día
+- El color de cada tarea/bloque es el de su **área** (rayita izquierda; bloques con relleno suave). Sin área: gris neutro.
+- El **ámbar** se usa solo para lo ⭐ importante (borde, brillo y título más fuerte). Ya no significa "tarea".
+- Tarea vs. bloque se distinguen por forma (cápsula con ✓ vs. rectángulo con barra de arrastre).
