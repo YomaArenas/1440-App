@@ -733,6 +733,22 @@ b,strong{font-weight:500}
 .g-tks{margin-top:.6rem;display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}.g-tks small{color:var(--t3);font-size:.75rem}
 .gk-r{display:flex;align-items:center;gap:.5rem;font-size:.875rem;width:100%}.gk-r span{flex:1;cursor:pointer}.gk-r small{white-space:nowrap}
 @media(max-width:1024px){.bd-lbl{display:none}.bd-t{display:inline;margin-right:.35rem;font-size:.8rem}.bd-wrap{grid-template-columns:1fr}.bd-day{min-height:0}.bd-it{font-size:.9rem;padding:.5rem .6rem}.bd-hd{font-size:.9rem}}
+
+/* v5.1 inicio más claro, color por área, subtítulos */
+.page-sub{font-size:.9rem;color:var(--t3);margin:-.6rem 0 1rem;line-height:1.35;max-width:62ch}
+.fold-hd{display:none;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--bdr);background:var(--bg2);color:var(--t2);border-radius:14px;padding:.8rem 1rem;font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer;text-align:left}
+.fold-hd i{font-style:normal;transition:transform .2s}.fold-hd.open i{transform:rotate(180deg)}
+.pb .tk-st{margin-left:.15rem}
+.bd-it .tk-st{font-size:.95rem;padding:0 .1rem}
+.bd-leg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin-top:.6rem;font-size:.8rem;color:var(--t2)}.bd-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+@media(min-width:1025px){.hm-grid{grid-template-columns:minmax(370px,420px) minmax(0,1fr) 300px!important}}
+@media(min-width:1025px){.bd-it{flex-direction:column;align-items:stretch;gap:.1rem}.bd-ac{display:flex;justify-content:flex-end;align-items:center}}
+.bd-ac{display:flex;align-items:center}
+@media(max-width:1024px){
+  .fold-hd{display:flex;margin:0}.hm-mid .fold-hd{order:5}.fold-hd.fh-side{order:6}.hm-side{order:7!important}
+  body:not(.fo-split) .hm-grid .hm-mid .split{display:none!important}body:not(.fo-side) .hm-side{display:none}body:not(.fo-dash) #miniDash{display:none}
+  .hm-grid>.fold-hd{order:6}#miniDash{margin-top:.6rem!important}
+}
 </style>
 </head>
 <body>
@@ -845,7 +861,6 @@ b,strong{font-weight:500}
     <div class="sb-item" id="sn-review" onclick="goPage('review')" title="Mi semana"><span class="sb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="14.8" rx="3.6"/><path d="M3.8 10h16.4M8.2 3.4v3.6M15.8 3.4v3.6"/><circle class="f" cx="15" cy="14.8" r="1.4"/></svg></span><span class="sb-lbl">Mi semana</span></div>
     <div class="sb-item" id="sn-more" onclick="sbMore()" title="Más"><span class="sb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="6" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18" cy="12" r="1.7"/></svg></span><span class="sb-lbl">Más <i class="sb-car">▾</i></span></div>
     <div class="sb-more" id="sbMore">
-    <div class="sb-item" id="sn-tl" onclick="goPage('tl')" title="Timeline"><span class="sb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15"/><circle class="f" cx="7.5" cy="7.2" r="2"/><circle class="f" cx="7.5" cy="16.8" r="2"/><path d="M12.5 7.2h6.5M12.5 12h4.5M12.5 16.8h6.5"/></svg></span><span class="sb-lbl">Timeline</span></div>
     <div class="sb-item" id="sn-areas" onclick="goPage('areas')" title="Áreas de Vida"><span class="sb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.8" height="6.8" rx="2.2"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="2.2"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="2.2"/><circle class="f" cx="16.6" cy="16.6" r="3.4"/></svg></span><span class="sb-lbl">Áreas de Vida</span></div>
     <div class="sb-item" id="sn-projects" onclick="goPage('projects')" title="Proyectos"><span class="sb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 8.2a2.4 2.4 0 0 1 2.4-2.4h3.2l2 2.2h6.4a2.4 2.4 0 0 1 2.4 2.4v7.6a2.4 2.4 0 0 1-2.4 2.4H6.2a2.4 2.4 0 0 1-2.4-2.4z"/><circle class="f" cx="12" cy="14" r="1.5"/></svg></span><span class="sb-lbl">Proyectos</span></div>
     <div class="sb-item" id="sn-dash" onclick="goPage('dash')" title="Análisis"><span class="sb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19.5v-6M12 19.5V5.5M18 19.5v-9.5" stroke-width="3"/></svg></span><span class="sb-lbl">Análisis</span></div>
@@ -889,6 +904,7 @@ b,strong{font-weight:500}
           <section class="hm-mid">
             <div id="sleepCard"></div>
             <div class="nw-card" id="nowCard"></div>
+            <button class="fold-hd" onclick="foldTog('split')" aria-label="Mostrar u ocultar">⚡ Otras actividades y registro manual <i>▾</i></button>
             <div class="split">
           <div class="qt-card card" style="border-radius:16px">
             <div class="qt-lbl">⚡ Otras cosas que estás haciendo</div>
@@ -923,6 +939,7 @@ b,strong{font-weight:500}
         </div>
           </section>
           <section id="planCol"></section>
+          <button class="fold-hd fh-side" onclick="foldTog('side')" aria-label="Mostrar u ocultar">📊 Tu semana y mis metas <i>▾</i></button>
           <section class="hm-side">
             <div class="card blk" id="wkSide" style="margin:0"></div>
             <div class="card blk" id="homeGoals"></div>
@@ -938,6 +955,7 @@ b,strong{font-weight:500}
             <button class="btn btn-ghost btn-sm" onclick="switchAct()">🔄 Cambiar</button>
           </div>
         </div>
+        <button class="fold-hd" onclick="foldTog('dash')" aria-label="Mostrar u ocultar">📊 Tu día en resumen <i>▾</i></button>
         <!-- MINI DASHBOARD -->
       <div class="card" id="miniDash" style="border-radius:16px;padding:1.5rem;margin-top:1.125rem">
         <div style="font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--t3);margin-bottom:1.125rem;display:flex;align-items:center;justify-content:space-between">
@@ -952,23 +970,12 @@ b,strong{font-weight:500}
       </div>
 
       <!-- TIMELINE -->
-      <div class="page" id="page-tl">
-        <div class="page-title">📅 Timeline</div>
-        <div class="tl-reflect"><strong>💭 Reflexión del día</strong><span id="tlReflect"></span></div>
-        <div class="card" style="border-radius:16px;padding:1.25rem">
-          <div class="tl-head">
-            <span id="tlTit" style="font-weight:600;font-size:1rem">Hoy</span>
-            <input type="date" id="tlDate" onchange="renderTL()" style="background:var(--bg3);border:1.5px solid var(--bdr);border-radius:9px;padding:.4rem .75rem;color:var(--t);font-family:inherit;font-size:.875rem">
-          </div>
-          <div class="tl-wrap" id="tlW"></div>
-        </div>
-      </div>
-
-      <!-- ÁREAS -->
+            <!-- ÁREAS -->
       <div class="page" id="page-projects">
         <div class="page-title">📁 Proyectos
           <div style="margin-left:auto"><button class="btn btn-sm" onclick="openNewProj()">+ Proyecto</button></div>
         </div>
+        <div class="page-sub">En qué estás trabajando exactamente. Cada proyecto vive dentro de un área.</div>
         <div id="projC"></div>
       </div>
 
@@ -980,6 +987,7 @@ b,strong{font-weight:500}
             <button class="btn btn-sm" onclick="openNewProj()">+ Proyecto</button>
           </div>
         </div>
+        <div class="page-sub">Las partes de tu vida en las que inviertes tiempo (Empresa, Salud…). Cada una tiene un mínimo semanal.</div>
         <div class="areas-list" id="areasC"></div>
       </div>
 
@@ -991,6 +999,9 @@ b,strong{font-weight:500}
             <button class="btn btn-ghost btn-xs" onclick="openM('pdfM')">PDF</button>
           </div>
         </div>
+        <div class="page-sub">Lo que ya registraste. Míralo en lista o hora por hora.</div>
+        <div class="chips" style="margin-bottom:.9rem"><button class="chip on" id="ht-list" onclick="histTab('list')">Lista</button><button class="chip" id="ht-tl" onclick="histTab('tl')">Hora por hora</button></div>
+        <div id="histL">
         <div class="hist-filters">
           <input class="hf-in" type="text" id="hSrch" placeholder="🔍 Buscar..." oninput="renderHist()">
           <select class="hf-sel" id="hArea" onchange="renderHist()"><option value="">Todas las áreas</option></select>
@@ -1000,6 +1011,17 @@ b,strong{font-weight:500}
           </select>
         </div>
         <div id="histC"></div>
+        </div>
+        <div id="histTl" style="display:none">
+        <div class="tl-reflect"><strong>💭 Reflexión del día</strong><span id="tlReflect"></span></div>
+        <div class="card" style="border-radius:16px;padding:1.25rem">
+          <div class="tl-head">
+            <span id="tlTit" style="font-weight:600;font-size:1rem">Hoy</span>
+            <input type="date" id="tlDate" onchange="renderTL()" style="background:var(--bg3);border:1.5px solid var(--bdr);border-radius:9px;padding:.4rem .75rem;color:var(--t);font-family:inherit;font-size:.875rem">
+          </div>
+          <div class="tl-wrap" id="tlW"></div>
+        </div>
+        </div>
       </div>
 
       <!-- ANÁLISIS -->
@@ -1029,6 +1051,7 @@ b,strong{font-weight:500}
             <button class="btn btn-sm" onclick="openGoal()">+ Meta</button>
           </div>
         </div>
+        <div class="page-sub">Lo que quieres lograr este trimestre. Se cumplen con hábitos y tareas.</div>
         <div class="card blk" id="qHead"></div>
         <div id="habC"></div>
         <div id="goalsC"></div>
@@ -1043,6 +1066,7 @@ b,strong{font-weight:500}
             <button class="ibtn" onclick="wkShift(1)" aria-label="Semana siguiente">›</button>
           </div>
         </div>
+        <div class="page-sub">Planea tus 7 días y revisa cómo te fue.</div>
         <div class="card blk" id="wkBoard"></div>
         <div id="wkAlerts"></div>
         <div class="card blk"><div class="sec-lbl"><span>Áreas de vida · real vs. mínimo</span></div><div id="wkAreas"></div></div>
@@ -2104,7 +2128,6 @@ document.getElementById('l-u').focus();
 <div class="overlay" id="moreM">
   <div class="modal"><div class="mhd"><h2>Más</h2><button class="mclose" onclick="closeM('moreM')">×</button></div>
     <div class="more-grid">
-      <button class="btn btn-ghost" onclick="closeM('moreM');goPage('tl')">▤ Timeline</button>
       <button class="btn btn-ghost" onclick="closeM('moreM');goPage('areas')">Áreas</button>
       <button class="btn btn-ghost" onclick="closeM('moreM');goPage('projects')">Proyectos</button>
       <button class="btn btn-ghost" onclick="closeM('moreM');goPage('dash')">◧ Análisis</button>
@@ -3446,7 +3469,57 @@ const _rp5=renderPlan;
 renderPlan=function(){_rp5();if(!user)return;const on=id=>$(id)&&$(id).classList.contains('active');if(on('page-review'))renderBoard();if(on('page-goals'))renderGoals()};
 function sbMore(o){const g=$('sbMore');if(!g)return;const v=o===undefined?!g.classList.contains('open'):!!o;g.classList.toggle('open',v);const m=$('sn-more');if(m)m.classList.toggle('open',v)}
 const _gp5=goPage;
-goPage=function(n){_gp5(n);if(n==='review')renderBoard();if(n==='goals')renderGoals();if(['tl','areas','projects','dash','hist'].includes(n))sbMore(true)};
+goPage=function(n){_gp5(n);if(n==='review')renderBoard();if(n==='goals')renderGoals();if(['areas','projects','dash','hist'].includes(n))sbMore(true)};
+
+/* ══ 1440 · v5.1 ══ */
+function foldInit(){['split','side','dash'].forEach(k=>{let o=0;try{o=localStorage.getItem('1440_fo_'+k)==='1'}catch{}document.body.classList.toggle('fo-'+k,o)});document.querySelectorAll('.fold-hd').forEach(b=>{const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1];b.classList.toggle('open',document.body.classList.contains('fo-'+k))})}
+function foldTog(k){const o=!document.body.classList.contains('fo-'+k);try{localStorage.setItem('1440_fo_'+k,o?'1':'0')}catch{}foldInit()}
+foldInit();
+function histTab(t){
+  $('histL').style.display=t==='list'?'':'none';$('histTl').style.display=t==='tl'?'':'none';
+  $('ht-list').classList.toggle('on',t==='list');$('ht-tl').classList.toggle('on',t==='tl');
+  if(t==='tl')renderTL();else renderHist();
+}
+const _gp6=goPage;
+goPage=function(n){if(n==='tl'){_gp6('hist');histTab('tl');return}_gp6(n);if(n==='hist')histTab('list')};
+
+/* estrella en todas las filas */
+const _ts6=toggleStar;
+toggleStar=async function(id){
+  if(db.tasks.some(x=>x.id===id))return _ts6(id);
+  const b=db.plan.find(x=>x.id===id);if(!b||!b.date)return;
+  if(!b.important&&importantCount(b.date)>=3)return showToast('Ya tienes 3 importantes ese día. Quita una primero.',true);
+  b.important=!b.important;planRefresh();renderPlan();
+  const{error}=await sb.from('plan_blocks').update({important:b.important}).eq('id',id);
+  if(error){b.important=!b.important;planRefresh();pbErr(error)}
+};
+const starBtn=(id,on)=>'<button class="tk-st'+(on?' on':'')+'" aria-label="'+(on?'Quitar de lo importante':'Marcar como importante')+'" title="Importante del día" onclick="event.stopPropagation();toggleStar(\''+id+'\')">'+(on?'★':'☆')+'</button>';
+const _rp6=renderPlan;
+renderPlan=function(){
+  _rp6();const box=$('planCol');if(!box||!user||!tasksReady)return;
+  const ds=planDs||today();
+  dayBlocks(ds).forEach(b=>{const el=box.querySelector('.pb[data-id="'+b.id+'"]');if(!el||el.querySelector('.tk-st'))return;
+    const t=el.querySelector('.pbt');if(t)t.textContent=t.textContent.replace(/^★ /,'');
+    el.insertAdjacentHTML('beforeend',starBtn(b.id,b.important))});
+};
+
+/* semana: color por área + estrella */
+const bdCol=o=>{const a=areaById(o.category_id)||areaById((db.goals.find(g=>g.id===o.goal_id)||{}).category_id)||areaById((db.projects.find(p=>p.id===o.project_id)||{}).category_id);return a&&a.color?{c:a.color,n:a.name}:null};
+bdItems=function(ds){
+  const bl=dayBlocks(ds).filter(b=>b.status!=='moved').map(b=>({k:'b',id:b.id,t:b.start_min,title:blkName(b),done:b.status==='done',imp:b.important,kind:b.kind,a:bdCol(b)}));
+  const ts=db.tasks.filter(t=>t.date===ds&&t.status!=='cancelled').map(t=>({k:'t',id:t.id,t:t.time_min,title:t.title,done:t.status==='done',imp:t.important,kind:t.kind==='reminder'?'rem':'task',a:bdCol(t)}));
+  return bl.concat(ts).sort((a,b)=>(a.t==null?1e4:a.t)-(b.t==null?1e4:b.t));
+};
+bdRow=function(i){
+  return'<div class="bd-it'+(i.done?' done':'')+(' '+i.kind)+'"'+(i.a?' style="border-left:4px solid '+i.a.c+'" title="'+escH(i.a.n)+'"':'')+' draggable="true" ondragstart="bdDrag(event,\''+i.k+'\',\''+i.id+'\')" onclick="bdOpen(\''+i.k+'\',\''+i.id+'\')"><div class="bd-tx">'+(i.t!=null?'<span class="bd-t">'+hhmm(i.t)+'</span>':'')+(i.kind==='rem'?'🔔 ':'')+escH(i.title)+'</div>'
+   +'<span class="bd-ac">'+starBtn(i.id,i.imp)+(i.done?'<span class="bd-ok">✓</span>':'<button class="bd-mv" aria-label="Mover a otro día" onclick="event.stopPropagation();openMv(\''+i.k+'\',\''+i.id+'\')">↦</button>')+'</span></div>';
+};
+const _rb6=renderBoard;
+renderBoard=function(){
+  _rb6();const box=$('wkBoard');if(!box)return;
+  const as=db.areas.filter(a=>a.color);
+  if(as.length)box.insertAdjacentHTML('beforeend','<div class="bd-leg">'+as.map(a=>'<span><i style="background:'+a.color+'"></i>'+escH(a.name)+'</span>').join('')+'</div>');
+};
 </script>
 </body>
 </html>

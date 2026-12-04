@@ -98,3 +98,12 @@
 
 **Menú**
 - En escritorio, Timeline, Áreas, Proyectos, Análisis e Historial quedan dentro del grupo plegable "Más" (se abre solo al entrar a una de esas páginas). Inicio, Metas y Mi semana siguen visibles. En móvil ya estaban bajo "Más".
+
+## v5.1 · Inicio más claro, estrella en todo, color por área
+
+- **Importante del día (⭐):** cada fila de Mi día (bloques y tareas) y del plan de la semana tiene una estrella. Máximo 3 por día. Los bloques usan la columna `important` de `plan_blocks`.
+- **Color por área (Mi semana):** cada bloque o tarea lleva una franja del color de su área. Si no tiene área directa, usa la de su meta o proyecto. Abajo del tablero hay una leyenda de colores.
+- **Inicio en escritorio:** Mi día ocupa la columna izquierda más ancha; en el centro "Ahora" y "Otras cosas"; a la derecha la semana y las metas.
+- **Inicio en móvil:** siempre visibles la barra de anotar, Para hoy, Lo importante, Mi día, Ahora y los minutos que quedan. Plegados por defecto (se recuerda lo que abras): "Otras actividades y registro manual", "Tu semana y mis metas" y "Tu día en resumen".
+- **Timeline** pasó a ser una pestaña dentro de **Historial** ("Hora por hora"). Ya no es una pantalla aparte; `goPage('tl')` abre esa pestaña.
+- **Frases guía** bajo el título de Metas, Mi semana, Áreas, Proyectos e Historial para ubicarse: Áreas = partes de la vida donde inviertes tiempo; Proyectos = en qué trabajas exactamente, dentro de un área.
