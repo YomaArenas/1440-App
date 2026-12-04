@@ -695,6 +695,28 @@ b,strong{font-weight:500}
  .qt-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.5rem}.qt-item .qt-nm{font-size:.88rem}
  .qt-item{padding:.5rem .6rem!important}.qt-st{margin-left:0!important}
 }
+
+/* v4.0 tareas / importantes */
+.qa-bar{display:flex;gap:.5rem;margin:0 0 .75rem}.qa-bar input{flex:1;min-width:0;padding:.7rem 1rem;border-radius:14px;font-size:.95rem}.qa-bar .btn{flex:0 0 auto;padding:.5rem 1rem;border-radius:14px;font-size:1.1rem}
+#planCol{display:flex;flex-direction:column;gap:.6rem}
+#planCol .pl-card{height:auto!important;flex:1 1 0;min-height:160px}
+.av-card,.im-card{border-radius:16px;padding:.7rem .85rem;background:var(--bg2);border:1px solid var(--bdr);flex-shrink:0}
+.av-card{border-color:var(--cyan)}.im-card{border-color:#c9a45c}
+.av-hd{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);margin-bottom:.35rem;display:flex;justify-content:space-between}.av-hd small{text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--t2)}
+.av-r,.im-r{display:flex;align-items:center;gap:.6rem;padding:.3rem 0}.av-r.late .pbs{color:#e8a05c}
+.im-r span{font-size:.92rem}.im-r.on span{text-decoration:line-through;color:var(--t3)}.im-empty{font-size:.85rem;color:var(--t3)}
+.tk-ck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--t3);background:none;color:#0b1220;cursor:pointer;flex-shrink:0;font-size:.8rem;line-height:1;padding:0}.tk-ck.on{background:var(--ok);border-color:var(--ok)}
+.pb.tk{display:flex;align-items:center;gap:.6rem}.pb.tk .tk-b{flex:1;min-width:0}.pb.tk.done .pbt{text-decoration:line-through;opacity:.6}.pb.tk.rem{border-left-color:var(--cyan)}
+.tk-st{border:0;background:none;color:var(--t3);font-size:1.1rem;cursor:pointer;flex-shrink:0;padding:0 .2rem}.tk-st.on{color:#e0b44c}
+.tk-lbl{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin:.4rem 0 .1rem}
+.chkl{display:flex;align-items:center;gap:.5rem;margin:.2rem 0 .6rem;font-size:.92rem;color:var(--t2)}.chkl input{width:auto}
+.cl-imp{padding:.6rem .8rem;border-radius:12px;background:var(--bg3);margin-bottom:.7rem;font-size:1rem}.cl-imp.ok{border:1px solid var(--ok);color:var(--ok)}
+@media(min-width:1025px){#page-home .hm-grid{height:calc(100vh - var(--hh) - 2rem - 56px)}.av-card,.im-card{padding:.55rem .75rem}.qa-bar{margin-bottom:.6rem}}
+@media(max-width:1024px){#planCol{order:1}#nowCard{order:4}#nowCard.run{order:1}.hm-mid .prog-wrap{order:3}#sleepCard{order:0}.hm-mid .split{order:5}.hm-side{order:6}#planCol .pl-card{flex:0 0 auto}}
+.qa-bar input{background:var(--bg2);border:1px solid var(--bdr);color:var(--t)}.qa-bar input:focus{border-color:var(--cyan);outline:0}
+@media(min-width:1025px){#planCol .pl-card{flex:1 0 auto;min-height:330px}}
+#planM .mbtns,#taskM .mbtns{flex-wrap:wrap}#planM .mbtns .btn,#taskM .mbtns .btn{flex:1 1 auto}
+#planM .modal>div[style*="1fr 1fr 1fr"]{grid-template-columns:1fr 1fr!important}#planM .modal>div[style*="1fr 1fr 1fr"] .fg:last-child{grid-column:1/-1;display:flex;gap:.6rem;align-items:center}
 </style>
 </head>
 <body>
@@ -840,6 +862,10 @@ b,strong{font-weight:500}
 
       <!-- HOME -->
       <div class="page active" id="page-home">
+        <form class="qa-bar" id="qaBar" onsubmit="return quickAdd(event)" autocomplete="off">
+          <input id="qaIn" maxlength="140" placeholder="Anota una tarea o recordatorio… ej: llamar al banco mañana 10am" aria-label="Anotar tarea o recordatorio">
+          <button type="submit" class="btn btn-sm" aria-label="Agregar">＋</button>
+        </form>
         <div class="hm-grid">
           <section class="hm-mid">
             <div id="sleepCard"></div>
@@ -2442,7 +2468,8 @@ doLogout=function(){document.title='1440';db.goals=[];db.logs=[];db.reviews=[];d
       <div class="fg"><label for="pbEnd">Hasta</label><input type="time" id="pbEnd" oninput="updPbDur()"></div>
       <div class="fg"><label>Dura</label><div id="pbDur" class="pbdur">—</div></div></div>
     <div class="durchips"><span>Dura:</span><button type="button" onclick="endPlus('pbStart','pbEnd',15)">15m</button><button type="button" onclick="endPlus('pbStart','pbEnd',30)">30m</button><button type="button" onclick="endPlus('pbStart','pbEnd',60)">1h</button><button type="button" onclick="endPlus('pbStart','pbEnd',120)">2h</button><button type="button" onclick="endPlus('pbStart','pbEnd',180)">3h</button><button type="button" onclick="endPlus('pbStart','pbEnd',240)">4h</button></div>
-    <div class="mbtns"><button class="btn btn-del" id="pbDel" onclick="delBlock()">Eliminar</button><button class="btn btn-ghost" onclick="closeM('planM')">Cancelar</button><button class="btn" onclick="saveBlock()">Guardar</button></div>
+    <label class="chkl"><input type="checkbox" id="pbImp"> ⭐ Es de lo importante del día</label>
+    <div class="mbtns"><button class="btn btn-ghost" id="pbTom" onclick="blockTomorrow()">→ Mañana</button><button class="btn btn-del" id="pbDel" onclick="delBlock()">Eliminar</button><button class="btn btn-ghost" onclick="closeM('planM')">Cancelar</button><button class="btn" onclick="saveBlock()">Guardar</button></div>
   </div>
 </div>
 
@@ -2484,6 +2511,18 @@ doLogout=function(){document.title='1440';db.goals=[];db.logs=[];db.reviews=[];d
     <div class="mbtns"><button class="btn btn-ghost" onclick="closeM('didM')">Cancelar</button><button class="btn" onclick="saveDid()">Guardar</button></div>
   </div>
 </div>
+<div class="overlay" id="taskM">
+  <div class="modal"><div class="mhd"><h2 id="tkH">Nueva tarea</h2><button class="mclose" onclick="closeM('taskM')">×</button></div>
+    <input type="hidden" id="tkId">
+    <div class="fg"><label for="tkTitle">¿Qué es?</label><input type="text" id="tkTitle" maxlength="140" placeholder="Ej: Llamar al banco"></div>
+    <div class="fg"><label for="tkKind">Tipo</label><select id="tkKind"><option value="task">Tarea</option><option value="reminder">Recordatorio</option></select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem"><div class="fg"><label for="tkDate">Día</label><input type="date" id="tkDate"></div><div class="fg"><label for="tkTime">Hora (opcional)</label><input type="time" id="tkTime"></div></div>
+    <div class="fg"><label for="tkArea">Área (opcional)</label><select id="tkArea"></select></div>
+    <label class="chkl"><input type="checkbox" id="tkImp"> ⭐ Es de lo importante del día</label>
+    <div class="mbtns"><button class="btn btn-ghost" id="tkTom" onclick="taskTomorrow()">→ Mañana</button><button class="btn btn-del" id="tkDel" onclick="taskCancel()">Cancelar tarea</button><button class="btn" onclick="saveTask()">Guardar</button></div>
+  </div>
+</div>
+
 <div class="overlay" id="closeM">
   <div class="modal"><div class="mhd"><h2>Cerrar el día</h2><button class="mclose" onclick="closeM('closeM')">×</button></div>
     <div id="clBody"></div>
@@ -2541,7 +2580,7 @@ function capacity(){
 function renderPlan(){
   const box=$('planCol');if(!box||!user)return;
   const ds=planDs||today(),isT=ds===today(),bs=dayBlocks(ds),n=nowMin();
-  const lbl=isT?'Plan de hoy':(ds===addDays(today(),1)?'Plan de mañana':fmtDay(ds));
+  const lbl=isT?'Mi día':(ds===addDays(today(),1)?'Plan de mañana':fmtDay(ds));
   let h=`<div class="pl-card" style="display:flex;flex-direction:column;height:100%;min-height:0"><div class="pl-hd"><b>${lbl}</b><div class="pl-nav">
     <button class="ibtn" onclick="planShift(-1)" aria-label="Día anterior">‹</button><button class="ibtn" onclick="planShift(0)">Hoy</button><button class="ibtn" onclick="planShift(1)" aria-label="Día siguiente">›</button></div></div>`;
   if(!planReady)h+=`<div class="pb-empty">Falta un paso en Supabase: correr el SQL del plan (archivo supabase-plan.sql).</div>`;
@@ -2552,7 +2591,7 @@ function renderPlan(){
       const a=areaById(b.category_id),now=isT&&b.status==='pending'&&b.start_min<=n&&n<b.end_min,late=isT&&b.status==='pending'&&b.end_min<=n&&b.kind==='work';
       const st=b.status==='done'?'✓ hecho':b.status==='moved'?'→ pasó a mañana':now?'ahora':late?'sin hacer':(b.kind==='meeting'?'reunión · '+(a?a.name:''):(a?a.name:''));
       const col=a?.color?`style="border-left-color:${a.color}"`:'';
-      return pre+`<div class="pb ${b.kind}${b.status!=='pending'?' done':''}${now?' now':''}${late?' late':''}" ${col} onclick="openBlock('${b.id}')"><div><div class="pbt">${hhmm(b.start_min)}–${hhmm(b.end_min)} · ${escH(blkName(b))}</div><div class="pbs">${escH(st)}</div></div><span class="pbd">${fmtM(b.end_min-b.start_min)}</span>${b.status==='pending'&&b.kind!=='meeting'?`<span class="pb-mv"><button aria-label="Subir" onclick="event.stopPropagation();moveBlock('${b.id}',-1)">▲</button><button aria-label="Bajar" onclick="event.stopPropagation();moveBlock('${b.id}',1)">▼</button></span>`:''}${b.status==='pending'&&measurable(b)?`<button class="pb-go pb-ok" title="Ya lo hice" onclick="event.stopPropagation();openDid('${b.id}')">✓</button>`:''}${isT&&b.status==='pending'&&measurable(b)&&!user.active_timer?`<button class="pb-go" onclick="event.stopPropagation();startBlock('${b.id}')" aria-label="Empezar">▶</button>`:''}</div>`}).join('')+(isT&&!_m&&bs.length&&!bs.some(x=>x.start_min<=n&&n<x.end_min)?`<div class="pnow">ahora · ${hhmm(n)}</div>`:'')+`</div>`;
+      return pre+`<div class="pb ${b.kind}${b.status!=='pending'?' done':''}${now?' now':''}${late?' late':''}" data-s="${b.start_min}" data-id="${b.id}" ${col} onclick="openBlock('${b.id}')"><div><div class="pbt">${hhmm(b.start_min)}–${hhmm(b.end_min)} · ${escH(blkName(b))}</div><div class="pbs">${escH(st)}</div></div><span class="pbd">${fmtM(b.end_min-b.start_min)}</span>${b.status==='pending'&&b.kind!=='meeting'?`<span class="pb-mv"><button aria-label="Subir" onclick="event.stopPropagation();moveBlock('${b.id}',-1)">▲</button><button aria-label="Bajar" onclick="event.stopPropagation();moveBlock('${b.id}',1)">▼</button></span>`:''}${b.status==='pending'&&measurable(b)?`<button class="pb-go pb-ok" title="Ya lo hice" onclick="event.stopPropagation();openDid('${b.id}')">✓</button>`:''}${isT&&b.status==='pending'&&measurable(b)&&!user.active_timer?`<button class="pb-go" onclick="event.stopPropagation();startBlock('${b.id}')" aria-label="Empezar">▶</button>`:''}</div>`}).join('')+(isT&&!_m&&bs.length&&!bs.some(x=>x.start_min<=n&&n<x.end_min)?`<div class="pnow">ahora · ${hhmm(n)}</div>`:'')+`</div>`;
   }
   h+=habHtml(ds);
   h+=`<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem"><button class="btn btn-sm" onclick="openBlock(null,'day')">+ Bloque</button><button class="btn btn-ghost btn-sm" onclick="openTpl()">Plantillas</button>${isT?`<button class="btn btn-ghost btn-sm" onclick="openClose()">Cerrar día</button><button class="btn btn-ghost btn-sm" onclick="openSiestaModal()">💤 Siesta</button>`:''}</div></div>`;
@@ -2703,7 +2742,7 @@ function openBlock(id,mode){
   const list=$('pbMode').value==='tpl'?tplBlocks(tplDow):dayBlocks(ds),last=list.length?list[list.length-1].end_min:Math.ceil((nowMin()+1)/30)*30;
   $('pbKind').value=b?.kind||'work';$('pbArea').value=b?.project_id?'p:'+b.project_id:(b?.category_id?'a:'+b.category_id:'');pbFillGoals(b?.goal_id);
   $('pbTitle').value=b?.title||'';$('pbStart').value=hhmm(b?b.start_min:Math.min(last,1380));$('pbEnd').value=hhmm(b?b.end_min:Math.min(last+60,1439));
-  updPbDur();closeM('tplM');openM('planM');
+  $('pbImp').checked=!!b?.important;$('pbImp').parentElement.style.display=$('pbMode').value==='tpl'?'none':'';$('pbTom').style.display=b&&b.date?'':'none';updPbDur();closeM('tplM');openM('planM');
 }
 async function saveBlock(){
   const id=$('pbId').value,mode=$('pbMode').value,kind=$('pbKind').value;
@@ -2714,6 +2753,7 @@ async function saveBlock(){
   let title=$('pbTitle').value.trim();if(!title)title=kind==='meeting'?'Reunión':kind==='free'?'Descanso':(gid&&goalById(gid)?goalById(gid).title:areaById(cat).name);
   const pl={kind,category_id:cat,goal_id:gid,title,start_min:s,end_min:e};if(proj||(id&&(db.plan.find(x=>x.id===id)||{}).project_id))pl.project_id=proj;
   const old=id&&db.plan.find(x=>x.id===id);
+  if($('pbImp').checked||(old&&old.important!==undefined)){if($('pbImp').checked&&importantCount(planDs||today(),old&&old.id)>=3)return showToast('Ya tienes 3 importantes ese día',true);pl.important=$('pbImp').checked}
   if(old){const{error}=await sb.from('plan_blocks').update(pl).eq('id',id);if(error)return pbErr(error);Object.assign(old,pl)}
   else{const row={...pl,user_id:user.id,date:mode==='day'?(planDs||today()):null,dow:mode==='tpl'?tplDow:null};
     const{data,error}=await sb.from('plan_blocks').insert([row]).select().single();if(error)return pbErr(error);db.plan.push(data)}
@@ -3114,6 +3154,153 @@ startBlock=async function(id){
   window.endPlus=(sId,eId,min)=>{const s=document.getElementById(sId),e=document.getElementById(eId);let a=parse(s.value);if(a==null){const n=new Date();a=Math.round((n.getHours()*60+n.getMinutes())/15)*15;s.value=fmt(a);fire(s)}
     e.value=fmt(Math.min(1439,a+min));e.classList.remove('bad');fire(e)};
 })();
+
+/* ── v4.0 etapa 1: tareas, recordatorios, ⭐ importantes, cierre del día ── */
+db.tasks=[];let tasksReady=true;
+async function loadTasks(){
+  const{data,error}=await sb.from('tasks').select('*').eq('user_id',user.id);
+  tasksReady=!error;db.tasks=data||[];
+}
+const _lp4=loadPlan;loadPlan=async function(){await _lp4();await loadTasks();renderPlan()};
+const tkErr=e=>{console.warn('tasks',e&&e.message);showToast('No se pudo guardar. Revisa tu conexión.',true)};
+const tkPend=()=>db.tasks.filter(t=>t.status==='pending');
+const tkOn=ds=>tkPend().filter(t=>t.date===ds);
+function importantItems(ds){
+  const ts=db.tasks.filter(t=>t.important&&t.date===ds&&t.status!=='cancelled').map(t=>({k:'t',id:t.id,title:t.title,done:t.status==='done',time:t.time_min}));
+  const bs=dayBlocks(ds).filter(b=>b.important&&b.status!=='moved').map(b=>({k:'b',id:b.id,title:blkName(b),done:b.status==='done',time:b.start_min}));
+  return ts.concat(bs).sort((a,b)=>(a.time==null?1e4:a.time)-(b.time==null?1e4:b.time));
+}
+const importantCount=(ds,exceptId)=>importantItems(ds).filter(i=>i.id!==exceptId).length;
+
+function tkRow(t){
+  const done=t.status==='done',a=areaById(t.category_id);
+  return'<div class="pb tk'+(done?' done':'')+(t.kind==='reminder'?' rem':'')+'"'+(t.time_min!=null?' data-s="'+t.time_min+'"':'')+' onclick="openTask(\''+t.id+'\')">'
+    +'<button class="tk-ck'+(done?' on':'')+'" aria-label="Marcar hecha" onclick="event.stopPropagation();taskToggle(\''+t.id+'\')">'+(done?'✓':'')+'</button>'
+    +'<div class="tk-b"><div class="pbt">'+(t.time_min!=null?hhmm(t.time_min)+' · ':'')+(t.kind==='reminder'?'🔔 ':'')+escH(t.title)+'</div>'+(a?'<div class="pbs">'+escH(a.name)+'</div>':'')+'</div>'
+    +'<button class="tk-st'+(t.important?' on':'')+'" aria-label="Importante" onclick="event.stopPropagation();toggleStar(\''+t.id+'\')">'+(t.important?'★':'☆')+'</button></div>';
+}
+function avisosHtml(ds){
+  const td=today();if(ds!==td)return'';
+  const rem=tkPend().filter(t=>t.date===td&&t.kind==='reminder'),over=tkPend().filter(t=>t.date&&t.date<td);
+  if(!rem.length&&!over.length)return'';
+  const row=(t,late)=>'<div class="av-r'+(late?' late':'')+'"><button class="tk-ck" aria-label="Hecha" onclick="taskToggle(\''+t.id+'\')"></button><div class="tk-b" onclick="openTask(\''+t.id+'\')"><div class="pbt">'+(t.kind==='reminder'?'🔔 ':'')+(t.time_min!=null?hhmm(t.time_min)+' · ':'')+escH(t.title)+'</div>'+(late?'<div class="pbs">venció '+fmtDay(t.date)+'</div>':'')+'</div>'+(late?'<button class="btn btn-ghost btn-xs" onclick="taskMove(\''+t.id+'\',0)">Hoy</button>':'')+'</div>';
+  return'<div class="av-card"><div class="av-hd">🔔 Para hoy</div>'+rem.map(t=>row(t,0)).join('')+over.map(t=>row(t,1)).join('')+'</div>';
+}
+function impHtml(ds){
+  const it=importantItems(ds),done=it.filter(i=>i.done).length;
+  const rows=it.map(i=>'<div class="im-r'+(i.done?' on':'')+'"><button class="tk-ck'+(i.done?' on':'')+'" aria-label="Marcar" onclick="impToggle(\''+i.k+'\',\''+i.id+'\')">'+(i.done?'✓':'')+'</button><span>'+escH(i.title)+'</span></div>').join('');
+  return'<div class="im-card"><div class="av-hd">⭐ Lo importante <small>'+(it.length?done+' de '+it.length:'elige hasta 3')+'</small></div>'+(rows||'<div class="im-empty">Marca con ☆ (o en un bloque) hasta 3 cosas que hagan que hoy valga la pena.</div>')+'</div>';
+}
+const _rp4=renderPlan;
+renderPlan=function(){
+  _rp4();
+  const box=$('planCol');if(!box||!user)return;
+  const card=box.querySelector('.pl-card');if(!card)return;
+  if(!tasksReady){card.insertAdjacentHTML('beforebegin','<div class="av-card"><div class="av-hd">Falta un paso</div><div class="im-empty">Crea la tabla de tareas: pega supabase-tasks.sql en el SQL Editor de Supabase.</div></div>');return}
+  const ds=planDs||today();
+  card.insertAdjacentHTML('beforebegin',avisosHtml(ds)+impHtml(ds));
+  const list=box.querySelector('.pl-list');if(!list)return;
+  dayBlocks(ds).forEach(b=>{if(b.important){const el=list.querySelector('.pb[data-id="'+b.id+'"] .pbt');if(el)el.insertAdjacentHTML('afterbegin','★ ')}});
+  const all=db.tasks.filter(t=>t.date===ds&&t.status!=='cancelled'&&(t.kind==='task'||ds!==today()));
+  all.filter(t=>t.time_min!=null).sort((a,b)=>a.time_min-b.time_min).forEach(t=>{
+    const nxt=[...list.querySelectorAll('.pb[data-s]')].find(e=>+e.dataset.s>t.time_min),tmp=document.createElement('div');tmp.innerHTML=tkRow(t);const node=tmp.firstElementChild;
+    if(nxt){const prev=nxt.previousElementSibling;list.insertBefore(node,prev&&prev.classList.contains('pnow')?prev:nxt)}else list.appendChild(node)});
+  const un=all.filter(t=>t.time_min==null);
+  if(un.length)list.insertAdjacentHTML('beforeend','<div class="tk-lbl">Tareas sin hora</div>'+un.map(tkRow).join(''));
+};
+
+async function taskToggle(id){
+  const t=db.tasks.find(x=>x.id===id);if(!t)return;const d=t.status!=='done';
+  const pl={status:d?'done':'pending',done_at:d?new Date().toISOString():null};Object.assign(t,pl);renderPlan();
+  const{error}=await sb.from('tasks').update(pl).eq('id',id);if(error)tkErr(error);
+}
+async function impToggle(k,id){if(k==='t')return taskToggle(id);const b=db.plan.find(x=>x.id===id);if(b)await markBlock(id,b.status==='done'?'pending':'done')}
+async function toggleStar(id){
+  const t=db.tasks.find(x=>x.id===id);if(!t)return;
+  if(!t.important&&importantCount(t.date)>=3)return showToast('Ya tienes 3 importantes ese día. Quita una primero.',true);
+  t.important=!t.important;renderPlan();
+  const{error}=await sb.from('tasks').update({important:t.important}).eq('id',id);if(error)tkErr(error);
+}
+async function upsertTask(id,pl){
+  if(!tasksReady)return showToast('Falta crear la tabla de tareas en Supabase (SQL)',true);
+  const old=id&&db.tasks.find(x=>x.id===id);
+  if(old){Object.assign(old,pl);renderPlan();const{error}=await sb.from('tasks').update(pl).eq('id',id);if(error)tkErr(error)}
+  else{const{data,error}=await sb.from('tasks').insert([{...pl,user_id:user.id}]).select().single();if(error)return tkErr(error);db.tasks.push(data);renderPlan()}
+}
+function openTask(id){
+  const t=id?db.tasks.find(x=>x.id===id):null;
+  $('tkId').value=id||'';$('tkH').textContent=t?'Editar':'Nueva tarea';
+  $('tkTitle').value=t?t.title:'';$('tkKind').value=t?t.kind:'task';
+  $('tkDate').value=t?t.date:(planDs||today());$('tkTime').value=t&&t.time_min!=null?hhmm(t.time_min):'';
+  $('tkArea').innerHTML='<option value="">— Sin área —</option>'+db.areas.map(a=>'<option value="'+a.id+'">'+escH((a.icon||'')+' '+a.name)+'</option>').join('');$('tkArea').value=(t&&t.category_id)||'';
+  $('tkImp').checked=!!(t&&t.important);$('tkDel').style.display=t?'':'none';$('tkTom').style.display=t?'':'none';
+  openM('taskM');
+}
+async function saveTask(){
+  const id=$('tkId').value,title=$('tkTitle').value.trim();if(!title)return showToast('Escribe qué es',true);
+  const date=$('tkDate').value||today(),tv=$('tkTime').value.trim(),tm=tv?parseHora(tv):null;
+  if(tv&&tm==null)return showToast('Revisa la hora',true);
+  const imp=$('tkImp').checked;if(imp&&importantCount(date,id)>=3)return showToast('Ya tienes 3 importantes ese día',true);
+  await upsertTask(id,{title,kind:$('tkKind').value,date,time_min:tm,important:imp,category_id:$('tkArea').value||null});closeM('taskM');
+}
+async function taskMove(id,n){const t=db.tasks.find(x=>x.id===id);if(t)await upsertTask(id,{date:addDays(today(),n)})}
+async function taskTomorrow(){
+  const id=$('tkId').value,t=db.tasks.find(x=>x.id===id);if(!t)return;
+  const base=t.date<today()?today():t.date;await upsertTask(id,{date:addDays(base,1)});closeM('taskM');showToast('Pasó a mañana ✓');
+}
+async function taskCancel(){const id=$('tkId').value;if(!id)return;await upsertTask(id,{status:'cancelled'});closeM('taskM');showToast('Cancelada')}
+async function blockTomorrow(){
+  const id=$('pbId').value,b=db.plan.find(x=>x.id===id);if(!b||!b.date)return;
+  const tm=addDays(b.date,1);await ensureDay(tm);
+  const{error}=await sb.from('plan_blocks').update({date:tm}).eq('id',id);if(error)return pbErr(error);
+  b.date=tm;closeM('planM');planRefresh();showToast('Pasó a mañana ✓');
+}
+function parseQuick(s){
+  let t=' '+s.trim()+' ',date=today(),time=null,kind='task',m;
+  const rm=t.match(/^\s*(recordarme|recordar|recu[eé]rdame|recordatorio)\b[:,\s]*/i);if(rm){kind='reminder';t=' '+t.slice(rm[0].length)}
+  const WD=['lunes','mi[eé]rcoles','martes','jueves','viernes','s[aá]bado','domingo'],IDX=[0,2,1,3,4,5,6];
+  if(m=t.match(/\bpasado\s+ma[ñn]ana\b/i)){date=addDays(today(),2);t=t.replace(m[0],' ')}
+  else if(m=t.match(/\bma[ñn]ana\b/i)){date=addDays(today(),1);t=t.replace(m[0],' ')}
+  else if(m=t.match(/\bhoy\b/i)){t=t.replace(m[0],' ')}
+  else{
+    for(let i=0;i<7;i++){m=t.match(new RegExp('\\b(el\\s+)?('+WD[i]+')\\b','i'));if(m){let d=(IDX[i]-dowOf(today())+7)%7;if(d===0)d=7;date=addDays(today(),d);t=t.replace(m[0],' ');break}}
+    if(!m&&(m=t.match(/\bel\s+(\d{1,2})\b(?!\s*[:h])/i))&&+m[1]>=1&&+m[1]<=31){const n=new Date(today()+'T12:00:00');let d=new Date(n.getFullYear(),n.getMonth(),+m[1],12);if(localDate(d)<today())d=new Date(n.getFullYear(),n.getMonth()+1,+m[1],12);date=localDate(d);t=t.replace(m[0],' ')}
+  }
+  if(m=t.match(/\b(?:a\s+las?\s+)?(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?=\s|$|[.,])/i)){
+    let h=+m[1];const mi=+(m[2]||0),pm=/^p/i.test(m[3]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0;if(h<24&&mi<60){time=h*60+mi;t=t.replace(m[0],' ')}
+  }else if((m=t.match(/\ba\s+las?\s+(\d{1,2})(?::(\d{2}))?\b/i))||(m=t.match(/\b(\d{1,2}):(\d{2})\b/))){
+    let h=+m[1];const mi=+(m[2]||0);if(/^\s*a\s+las?/i.test(m[0])&&h>=1&&h<=6)h+=12;if(h<24&&mi<60){time=h*60+mi;t=t.replace(m[0],' ')}
+  }
+  t=t.replace(/\s+(para|el|a|de)\s*$/i,' ').replace(/\s{2,}/g,' ').trim();t=t.charAt(0).toUpperCase()+t.slice(1);
+  return{title:t||s.trim(),date,time,kind};
+}
+async function quickAdd(e){
+  e.preventDefault();const inp=$('qaIn'),txt=inp.value.trim();if(!txt)return false;
+  const p=parseQuick(txt);inp.value='';
+  await upsertTask('',{title:p.title,kind:p.kind,date:p.date,time_min:p.time,important:false,category_id:null});
+  showToast('Anotado: '+p.title+' · '+(p.date===today()?'hoy':fmtDay(p.date))+(p.time!=null?' '+hhmm(p.time):''));return false;
+}
+/* cierre del día */
+const _oc4=openClose;
+openClose=function(){
+  _oc4();const ds=today(),it=importantItems(ds),d=it.filter(i=>i.done).length,pt=tkOn(ds).filter(t=>t.kind==='task');let h='';
+  if(it.length)h+='<div class="cl-imp'+(d===it.length?' ok':'')+'">⭐ Importantes: <b>'+d+' de '+it.length+'</b>'+(d===it.length?' · ¡Día cumplido!':'')+'</div>';
+  if(pt.length)h+='<div style="color:var(--t2);font-size:.95rem;margin-bottom:.4rem">Tareas sin terminar:</div><div style="display:flex;flex-direction:column;gap:6px;margin-bottom:1rem">'+pt.map(t=>'<div class="pb"><div class="pbt" style="flex:1">'+escH(t.title)+'</div><button class="btn btn-ghost btn-xs" onclick="clTask(\''+t.id+'\',\'done\')">✓</button><button class="btn btn-ghost btn-xs" onclick="clTask(\''+t.id+'\',\'tom\')">→ Mañana</button><button class="btn btn-ghost btn-xs" onclick="clTask(\''+t.id+'\',\'x\')">✕</button></div>').join('')+'</div>';
+  $('clBody').insertAdjacentHTML('afterbegin',h);
+  $('clMove').style.display=(dayBlocks(ds).some(b=>b.status==='pending'&&b.kind==='work')||pt.length)?'':'none';
+};
+async function clTask(id,act){
+  if(act==='done')await taskToggle(id);else if(act==='tom')await taskMove(id,1);else await upsertTask(id,{status:'cancelled'});
+  openClose();
+}
+const _mp4=movePending;
+movePending=async function(){
+  const ds=today(),pt=tkOn(ds).filter(t=>t.kind==='task');
+  await Promise.all(pt.map(t=>upsertTask(t.id,{date:addDays(ds,1)})));
+  if(dayBlocks(ds).some(b=>b.status==='pending'&&b.kind==='work'))await _mp4();
+  else{closeM('closeM');planRefresh();showToast('Pendientes pasados a mañana ✓')}
+};
+const _rn4=renderNow;renderNow=function(){_rn4();const c=$('nowCard');if(c)c.classList.toggle('run',!!(user&&user.active_timer))};
 </script>
 </body>
 </html>

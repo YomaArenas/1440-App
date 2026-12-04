@@ -71,3 +71,13 @@
 ## v3.1 Móvil
 - Orden del Inicio en móvil/tablet: aviso de sueño → minutos del día → Ahora (compacto) → Plan de hoy → Otras cosas + Registro manual (unidos) → Tu semana y Mis metas. El sprint es un acordeón (abierto en escritorio).
 - Corregido: el modal "Ajustar sueño" estaba anidado dentro del modal del mantra y no se veía.
+
+## v4.0 Etapa 1 · Hoy (tareas, recordatorios, importantes, cierre)
+- Requiere correr `supabase-tasks.sql` (tabla `tasks` + columna `important` en `plan_blocks`). Sin la tabla, la app avisa y el resto sigue funcionando.
+- **Anotar:** barra arriba del Inicio. Entiende "mañana", "hoy", "pasado mañana", días de la semana, "el 15", horas ("10am", "3pm", "15:30", "a las 3"). Si empieza con "recordar/recordatorio" es recordatorio; si no, tarea. Si no dice día, es para hoy.
+- **Para hoy:** recordatorios de hoy + todo lo vencido (con botón "Hoy" para traerlo). Solo se ve en el día actual.
+- **Lo importante:** máximo 3 por día (tareas con ☆ o bloques marcados con ⭐ en su editor). Cuando se completan, el día cuenta como cumplido en el cierre.
+- **Mi día:** el plan de bloques mezcla las tareas con hora (en su lugar) y las "sin hora" al final. Tocar una tarea la edita (día, hora, área, importante, → mañana, cancelar).
+- **Cierre del día:** muestra "Importantes: X de Y", deja marcar/mover/cancelar cada tarea pendiente, y "Pasar pendientes a mañana" mueve bloques y tareas.
+- Bloques: botón "→ Mañana" en el editor (el bloque cambia de día, conserva su hora).
+- Móvil: orden Para hoy → Lo importante → Mi día → Ahora (arriba si hay cronómetro corriendo) → minutos del día → Otras cosas → Semana → Metas.
