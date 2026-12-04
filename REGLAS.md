@@ -173,3 +173,9 @@
 - El color de cada tarea/bloque es el de su **área** (rayita izquierda; bloques con relleno suave). Sin área: gris neutro.
 - El **ámbar** se usa solo para lo ⭐ importante (borde, brillo y título más fuerte). Ya no significa "tarea".
 - Tarea vs. bloque se distinguen por forma (cápsula con ✓ vs. rectángulo con barra de arrastre).
+
+## v7.4 · Tareas con ▶ (cronómetro)
+- Las tareas (no los recordatorios 🔔) tienen ▶ en Mi día (Horas y Lista) y en «Lo importante». Al darle ▶ corre el cronómetro en «Ahora» con el nombre de la tarea; ⏹ para.
+- El tiempo se suma al **proyecto/meta/área** de la tarea (en ese orden). Si no tiene ninguno, se guarda igual sin área (área es opcional).
+- Al parar pregunta «¿La terminaste?»: Sí = queda hecha; Todavía no = sigue pendiente. Pausar y reanudar conserva la tarea.
+- Si una tarea con hora está por empezar (desde 20 min antes hasta 30 min después) y no hay bloque en curso, «Ahora» ofrece «▶ Empezar» (la ⭐ importante tiene prioridad).

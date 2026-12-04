@@ -884,6 +884,12 @@ body{font-variant-numeric:tabular-nums}
 .tg-it.rem.imp,.tg-it.task.imp{background:rgba(227,184,98,.16)!important;border-left:3px solid var(--warn)!important}
 .tg-it.imp .tg-tx b{font-weight:700}
 [data-theme="light"] .tg-it.rem,[data-theme="light"] .tg-it.task{background:#fff!important}
+
+/* v7.4 ▶ en tareas */
+.tk-pl{border:0;background:rgba(255,255,255,.07);color:var(--t2);width:26px;height:26px;border-radius:8px;font-size:.78rem;cursor:pointer;padding:0;flex-shrink:0;margin-left:auto}.tk-pl:hover,.tk-pl.on{color:var(--cyan)}
+.im-r .tk-pl{margin-left:auto}.im-r{align-items:center}
+.tg-it.run{box-shadow:0 0 0 1.5px var(--cyan),0 4px 16px -4px rgba(111,180,209,.5)!important}
+.tg-ac button.on{color:var(--cyan)}.tg-ac .on[aria-label="Importante"]{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -3375,7 +3381,7 @@ function tkRow(t){
   return'<div class="pb tk'+(done?' done':'')+(t.kind==='reminder'?' rem':'')+'"'+(t.time_min!=null?' data-s="'+t.time_min+'"':'')+' onclick="openTask(\''+t.id+'\')">'
     +'<button class="tk-ck'+(done?' on':'')+'" aria-label="Marcar hecha" onclick="event.stopPropagation();taskToggle(\''+t.id+'\')">'+(done?'✓':'')+'</button>'
     +'<div class="tk-b"><div class="pbt">'+(t.time_min!=null?hhmm(t.time_min)+' · ':'')+(t.kind==='reminder'?'🔔 ':'')+escH(t.title)+'</div>'+(a?'<div class="pbs">'+escH(a.name)+'</div>':'')+'</div>'
-    +'<button class="tk-st'+(t.important?' on':'')+'" aria-label="Importante" onclick="event.stopPropagation();toggleStar(\''+t.id+'\')">'+(t.important?'★':'☆')+'</button></div>';
+    +(!done&&t.kind!=='reminder'?tkPlay(t.id,'tk-pl'):'')+'<button class="tk-st'+(t.important?' on':'')+'" aria-label="Importante" onclick="event.stopPropagation();toggleStar(\''+t.id+'\')">'+(t.important?'★':'☆')+'</button></div>';
 }
 function avisosHtml(ds){
   const td=today();if(ds!==td)return'';
@@ -3386,7 +3392,7 @@ function avisosHtml(ds){
 }
 function impHtml(ds){
   const it=importantItems(ds),done=it.filter(i=>i.done).length;
-  const rows=it.map(i=>'<div class="im-r'+(i.done?' on':'')+'"><button class="tk-ck'+(i.done?' on':'')+'" aria-label="Marcar" onclick="impToggle(\''+i.k+'\',\''+i.id+'\')">'+(i.done?'✓':'')+'</button><span>'+escH(i.title)+'</span></div>').join('');
+  const rows=it.map(i=>'<div class="im-r'+(i.done?' on':'')+'"><button class="tk-ck'+(i.done?' on':'')+'" aria-label="Marcar" onclick="impToggle(\''+i.k+'\',\''+i.id+'\')">'+(i.done?'✓':'')+'</button><span>'+escH(i.title)+'</span>'+(!i.done?(i.k==='t'?tkPlay(i.id,'tk-pl'):'<button class="tk-pl" aria-label="Empezar" onclick="startBlock(\''+i.id+'\')">▶</button>'):'')+'</div>').join('');
   return'<div class="im-card"><div class="av-hd">Lo importante <small>'+(it.length?done+' de '+it.length:'elige hasta 3')+'</small></div>'+(rows||'<div class="im-empty">Marca con ☆ (o en un bloque) hasta 3 cosas que hagan que hoy valga la pena.</div>')+'</div>';
 }
 const _rp4=renderPlan;
@@ -3854,9 +3860,9 @@ function tgHtml(ds){
   if(isT&&n>base)h+='<div class="tg-past" style="height:'+(Math.min(n,end)-base)*TGK+'px"></div>';
   its.forEach(it=>{
     const top=(it.s-base)*TGK,ht=Math.max(24,(it.e-it.s)*TGK-2),c=it.a&&hex(it.a.c)?it.a.c:null;
-    h+='<div class="tg-it '+it.kind+(it.done?' done':'')+(it.imp&&!it.done?' imp':'')+'" data-k="'+it.k+'" data-id="'+it.id+'" data-s="'+it.s+'" data-e="'+it.e+'" style="top:'+top+'px;height:'+ht+'px;left:calc(44px + (100% - 48px)*'+it.c+'/'+it.n+');width:calc((100% - 48px)/'+it.n+' - 4px)'+(c?';--ac:'+c+';border-left-color:'+c+';background:linear-gradient(135deg,'+c+'33,'+c+'12)':'')+'"><div class="tg-tx"><b>'+(it.kind==='rem'?'🔔 ':'')+escH(it.title)+'</b>'+(ht>38?'<small>'+hhmm(it.s)+(it.k==='b'?'–'+hhmm(it.e):'')+'</small>':'')+'</div>'
+    h+='<div class="tg-it '+it.kind+(it.done?' done':'')+(it.imp&&!it.done?' imp':'')+(tkRun(it.id)?' run':'')+'" data-k="'+it.k+'" data-id="'+it.id+'" data-s="'+it.s+'" data-e="'+it.e+'" style="top:'+top+'px;height:'+ht+'px;left:calc(44px + (100% - 48px)*'+it.c+'/'+it.n+');width:calc((100% - 48px)/'+it.n+' - 4px)'+(c?';--ac:'+c+';border-left-color:'+c+';background:linear-gradient(135deg,'+c+'33,'+c+'12)':'')+'"><div class="tg-tx"><b>'+(it.kind==='rem'?'🔔 ':'')+escH(it.title)+'</b>'+(ht>38?'<small>'+hhmm(it.s)+(it.k==='b'?'–'+hhmm(it.e):'')+'</small>':'')+'</div>'
       +'<span class="tg-ac"><button class="'+(it.imp?'on':'')+'" aria-label="Importante" onclick="event.stopPropagation();toggleStar(\''+it.id+'\')">'+(it.imp?'★':'☆')+'</button>'
-      +(it.done?'':(it.k==='b'?'<button aria-label="Ya lo hice" onclick="event.stopPropagation();openDid(\''+it.id+'\')">✓</button><button aria-label="Empezar" onclick="event.stopPropagation();startBlock(\''+it.id+'\')">▶</button>':'<button aria-label="Hecha" onclick="event.stopPropagation();taskToggle(\''+it.id+'\')">✓</button>'))+'</span>'
+      +(it.done?'':(it.k==='b'?'<button aria-label="Ya lo hice" onclick="event.stopPropagation();openDid(\''+it.id+'\')">✓</button><button aria-label="Empezar" onclick="event.stopPropagation();startBlock(\''+it.id+'\')">▶</button>':(it.kind==='task'?tkPlay(it.id):'')+'<button aria-label="Hecha" onclick="event.stopPropagation();taskToggle(\''+it.id+'\')">✓</button>'))+'</span>'
       +(it.k==='b'&&!it.done?'<i class="tg-rz"></i>':'')+'</div>';
   });
   if(isT&&n>=base&&n<=end)h+='<div class="tg-now" style="top:'+((n-base)*TGK)+'px"><em>'+hhmm(n)+'</em></div>';
@@ -3946,6 +3952,56 @@ place();renderPlan();
 function qaGrow(){const t=$('qaIn');if(!t)return;t.style.height='auto';t.style.height=Math.min(96,Math.max(66,t.scrollHeight))+'px'}
 const _pq=parseQuick;parseQuick=function(x){return _pq(String(x||'').replace(/\s*\n+\s*/g,' '))};
 const _qa12=quickAdd;quickAdd=function(e){const r=_qa12(e);setTimeout(qaGrow,0);return r};
+
+/* ══ 1440 · v7.4 · TAREAS SE PUEDEN EMPEZAR (▶) ══ */
+const tkRun=id=>!!(user&&user.active_timer&&user.active_timer.taskId===id);
+function tkPlay(id,cls){return'<button class="'+(cls||'')+(tkRun(id)?' on':'')+'" aria-label="'+(tkRun(id)?'Parar':'Empezar')+'" onclick="event.stopPropagation();'+(tkRun(id)?'stopTimer()':'startTask(\''+id+'\')')+'">'+(tkRun(id)?'⏹':'▶')+'</button>'}
+async function startTask(id){
+  const t=db.tasks.find(x=>x.id===id);if(!t||t.status==='done')return;
+  lsSet('1440_pause',null);
+  const ex={taskId:t.id},g=t.goal_id?goalById(t.goal_id):null,cat=g?(g.category_id||t.category_id):t.category_id,a=areaById(cat);
+  if(g)await startTimer(g.id,'goal',t.title,a?a.name:'Meta',{...ex,goalId:g.id,catId:cat||null});
+  else if(t.project_id)await startTimer(t.project_id,'project',t.title,a?a.name:'Proyecto',ex);
+  else await startTimer(cat||null,'area',t.title,a?a.name:'Tarea',ex);
+  planRefresh();renderNow();
+}
+/* al parar una tarea: ¿la terminaste? */
+(function(){
+  const o=document.createElement('div');o.className='overlay';o.id='tdM';
+  o.innerHTML='<div class="modal"><div class="mhd"><h2>¿La terminaste?</h2><button class="mclose" onclick="closeM(\'tdM\')">×</button></div><div class="g-meta" id="tdN" style="color:var(--t1);margin-bottom:.3rem"></div><div class="g-meta" id="tdH" style="margin-bottom:.8rem"></div><div class="mbtns"><button class="btn btn-ghost" onclick="closeM(\'tdM\')">Todavía no</button><button class="btn" onclick="tdYes()">Sí, terminada</button></div></div>';
+  document.body.appendChild(o);
+})();
+let _td=null;
+async function tdYes(){const id=_td;closeM('tdM');const t=db.tasks.find(x=>x.id===id);if(t&&t.status!=='done')await taskToggle(id)}
+const _stop74=stopTimer;
+stopTimer=async function(auto){
+  const t=user&&user.active_timer,tid=t&&t.taskId,sec=timerStart?Math.floor((Date.now()-timerStart.getTime())/1000):0;
+  const r=await _stop74(auto);
+  const tk=tid&&db.tasks.find(x=>x.id===tid);
+  if(tk&&tk.status==='pending'&&auto!=='cap'&&!_keep){_td=tid;$('tdN').textContent=tk.title;$('tdH').textContent=sec>5?'Trabajaste '+fmtM(Math.max(1,Math.round(sec/60)))+' en esto.':'';openM('tdM')}
+  return r;
+};
+const _pb74=pauseBlock;
+pauseBlock=async function(brk){const tid=user&&user.active_timer&&user.active_timer.taskId;await _pb74(brk);if(tid){const p=lsGet('1440_pause');if(p){p.taskId=tid;lsSet('1440_pause',p)}}};
+const _rs74=resumePause;
+resumePause=async function(){const p=lsGet('1440_pause');if(p&&p.taskId&&db.tasks.find(x=>x.id===p.taskId&&x.status==='pending')){lsSet('1440_pause',null);return startTask(p.taskId)}return _rs74()};
+/* «Ahora»: si hay una tarea con hora por empezar, ofrecerla */
+function dueTask(){
+  const n=nowMin();
+  return db.tasks.filter(t=>t.date===today()&&t.status==='pending'&&t.kind!=='reminder'&&t.time_min!=null&&t.time_min<=n+20&&t.time_min+30>=n).sort((a,b)=>(b.important?1:0)-(a.important?1:0)||a.time_min-b.time_min)[0];
+}
+const _rn74=renderNow;
+renderNow=function(){
+  _rn74();
+  const box=$('nowCard');if(!box||!user||user.active_timer||lsGet('1440_pause')||curBlock())return;
+  const t=dueTask(),nxt=nextBlock();if(!t||(nxt&&nxt.start_min<t.time_min))return;
+  const a=areaById(t.category_id);
+  box.innerHTML=nwShell('AHORA TOCA · '+hhmm(t.time_min)+(t.important?' · ⭐':''),escH(t.title),a?escH(a.name):'Tarea','—','',
+    '<button class="btn" onclick="startTask(\''+t.id+'\')">▶ Empezar</button>',
+    '<button class="btn btn-ghost" onclick="taskToggle(\''+t.id+'\')">✓ Ya la hice</button><button class="btn btn-ghost" onclick="openBlock(null,\'day\')">+ Bloque</button>')+spHtml();
+};
+setInterval(()=>{if(user&&!user.active_timer)renderNow()},30000);
+renderNow();
 </script>
 </body>
 </html>
