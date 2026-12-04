@@ -2549,7 +2549,7 @@ doLogout=function(){document.title='1440';db.goals=[];db.logs=[];db.reviews=[];d
       <div class="fg"><label>Dura</label><div id="pbDur" class="pbdur">—</div></div></div>
     <div class="durchips"><span>Dura:</span><button type="button" onclick="endPlus('pbStart','pbEnd',15)">15m</button><button type="button" onclick="endPlus('pbStart','pbEnd',30)">30m</button><button type="button" onclick="endPlus('pbStart','pbEnd',60)">1h</button><button type="button" onclick="endPlus('pbStart','pbEnd',120)">2h</button><button type="button" onclick="endPlus('pbStart','pbEnd',180)">3h</button><button type="button" onclick="endPlus('pbStart','pbEnd',240)">4h</button></div>
     <label class="chkl"><input type="checkbox" id="pbImp"> ⭐ Es de lo importante del día</label>
-    <div class="mbtns"><button class="btn btn-ghost" id="pbTom" onclick="blockTomorrow()">→ Mañana</button><button class="btn btn-del" id="pbDel" onclick="delBlock()">Eliminar</button><button class="btn btn-ghost" onclick="closeM('planM')">Cancelar</button><button class="btn" onclick="saveBlock()">Guardar</button></div>
+    <div class="mbtns"><button class="btn btn-ghost" id="pbTom" onclick="blockTomorrow()">→ Mañana</button><button class="btn btn-ghost" id="pbGcal" onclick="gcalBlock()">📅 Google Calendar</button><button class="btn btn-del" id="pbDel" onclick="delBlock()">Eliminar</button><button class="btn btn-ghost" onclick="closeM('planM')">Cancelar</button><button class="btn" onclick="saveBlock()">Guardar</button></div>
   </div>
 </div>
 
@@ -2600,7 +2600,7 @@ doLogout=function(){document.title='1440';db.goals=[];db.logs=[];db.reviews=[];d
     <div class="fg"><label for="tkArea">Área (opcional)</label><select id="tkArea"></select></div>
     <div class="fg"><label for="tkGoal">Meta (opcional)</label><select id="tkGoal"></select></div>
     <label class="chkl"><input type="checkbox" id="tkImp"> ⭐ Es de lo importante del día</label>
-    <div class="mbtns"><button class="btn btn-ghost" id="tkTom" onclick="taskTomorrow()">→ Mañana</button><button class="btn btn-del" id="tkDel" onclick="taskCancel()">Cancelar tarea</button><button class="btn" onclick="saveTask()">Guardar</button></div>
+    <div class="mbtns"><button class="btn btn-ghost" id="tkTom" onclick="taskTomorrow()">→ Mañana</button><button class="btn btn-ghost" id="tkGcal" onclick="gcalTask()">📅 Google Calendar</button><button class="btn btn-del" id="tkDel" onclick="taskCancel()">Cancelar tarea</button><button class="btn" onclick="saveTask()">Guardar</button></div>
   </div>
 </div>
 
@@ -3645,6 +3645,30 @@ renderAreas=function(){
 };
 const _gp8=goPage;
 goPage=function(n){_gp8(n==='projects'?'areas':n)};
+
+/* ══ 1440 · v5.5 · Añadir a Google Calendar (enlace, sin conexión a tu cuenta) ══ */
+function gcalOpen(title,ds,sMin,eMin,note){
+  if(!ds)return showToast('Elige un día primero',true);
+  const d8=x=>x.replace(/-/g,''),p2=n=>String(n).padStart(2,'0'),t6=m=>p2(Math.floor(m/60)%24)+p2(m%60)+'00';
+  let dates;
+  if(sMin==null){const nx=addDays(ds,1);dates=d8(ds)+'/'+d8(nx)}
+  else{let e=eMin,day2=ds;if(e>=1440){e-=1440;day2=addDays(ds,1)}dates=d8(ds)+'T'+t6(sMin)+'/'+d8(day2)+'T'+t6(e)}
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+  const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title||'Evento')+'&dates='+dates+(sMin!=null&&tz?'&ctz='+encodeURIComponent(tz):'')+'&details='+encodeURIComponent(note||'Creado desde 1440');
+  window.open(u,'_blank','noopener');
+}
+function gcalTask(){
+  const title=$('tkTitle').value.trim();if(!title)return showToast('Escribe qué es',true);
+  const tv=$('tkTime').value.trim(),tm=tv?parseHora(tv):null;if(tv&&tm==null)return showToast('Revisa la hora',true);
+  gcalOpen(title,$('tkDate').value||today(),tm,tm==null?null:tm+($('tkKind').value==='reminder'?15:60),$('tkKind').value==='reminder'?'Recordatorio de 1440':'Tarea de 1440');
+}
+function gcalBlock(){
+  if($('pbMode').value==='tpl')return showToast('Los bloques de plantilla no tienen día. Ábrelo desde un día.',true);
+  const b=db.plan.find(x=>x.id===$('pbId').value),ds=(b&&b.date)||planDs||today();
+  const sm=parseHora($('pbStart').value),em=parseHora($('pbEnd').value);if(sm==null||em==null)return showToast('Revisa las horas',true);
+  const nm=$('pbTitle').value.trim()||(b?blkName(b):'Bloque');
+  gcalOpen(nm,ds,sm,em>sm?em:sm+60,($('pbKind').value==='meeting'?'Reunión':'Bloque')+' de 1440');
+}
 </script>
 </body>
 </html>

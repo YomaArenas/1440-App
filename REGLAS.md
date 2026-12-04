@@ -129,3 +129,8 @@
 - La pantalla "Proyectos" ya no existe en el menú; los proyectos se ven y se crean dentro de cada área en "Áreas y proyectos" (abiertas por defecto). `goPage('projects')` lleva a esa pantalla.
 - Cada área muestra su avance de la semana ("Esta semana 1h de 5h") con una barra; sin mínimo muestra "sin mínimo".
 - Salud (gimnasio, consultas médicas) y Rutina y descanso (aseo, dormir, cuidado personal) siguen siendo áreas separadas.
+
+## v5.5 · Añadir a Google Calendar
+
+- Los editores de tareas y de bloques tienen el botón "📅 Google Calendar". Abre Google Calendar con el evento ya lleno (título, día, hora, duración); se confirma con "Guardar" allá. No se conecta a tu cuenta y no se sincroniza: si luego mueves la tarea en 1440, el evento de Google no cambia.
+- Duración: los bloques usan la suya; tareas con hora, 1 hora; recordatorios, 15 min; sin hora, evento de todo el día. Bloques de plantilla (sin día) no se pueden enviar.
