@@ -156,3 +156,9 @@
 - En celular se arrastra con **toque largo** (mantén presionado un instante) y luego mueve; un toque corto abre el editor y arrastrar rápido desplaza la pantalla.
 - Cada elemento tiene ☆ (importante), ✓ (ya lo hice / hecha) y ▶ (empezar, solo bloques). Las tareas sin hora aparecen arriba como "Sin hora" y se abren para ponerles hora.
 - Si el nuevo horario se cruza con otro bloque, se mueve igual y se avisa con cuál.
+
+## v7.1 · Inicio: Mi día arriba, calendario ajustado al día
+
+- **Inicio en escritorio:** Mi día ocupa la columna izquierda desde arriba. En el centro: Para hoy, Lo importante, Ahora y Otras cosas. En la derecha: la barra para anotar (arriba) y "Para no olvidar esta semana". En celular la barra de anotar sigue arriba, de ancho completo.
+- **Calendario ajustado:** muestra desde una hora antes de lo primero hasta una hora después de lo último (mínimo 8 horas; incluye la hora actual si es hoy) y ajusta el alto de cada hora para que el día quepa sin desplazarse; si es demasiado largo, se desplaza. El botón "Día completo" muestra 6:00–24:00.
+- **Estilo propio:** bloques con degradado del color del área, esquinas redondeadas y franja de color; tareas y recordatorios como píldoras doradas; media hora con línea punteada; lo ya pasado del día se oscurece; la hora actual va en una línea coral con su hora.
