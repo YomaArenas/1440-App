@@ -115,3 +115,11 @@
 - **"Para no olvidar esta semana":** muestra hasta 3 áreas con mínimo semanal a las que aún les falta tiempo (mínimo − registrado − ya agendado en bloques de trabajo de hoy a domingo; para días sin bloques propios se usa la plantilla). Cada una tiene "＋ Hacerle espacio hoy", que crea una tarea de hoy con esa área; si ya hay algo de esa área hoy, muestra "Ya hay algo para hoy". Para que aparezca un área (ej. Familia) hay que ponerle un mínimo semanal en Áreas.
 - **Mis metas** ya no está en el Inicio: viven en la pestaña Metas. **"Tu día en resumen"** (gráfico circular) ya no está en el Inicio: está en Análisis (Más).
 - En móvil "Para no olvidar esta semana" empieza abierto; "Otras actividades y registro manual" empieza cerrado.
+
+## v5.3 · Semana flexible, Mi día tipo calendario, menú
+
+- **Plan de la semana:** los días que ya pasaron se encogen (sin "Libre", filas pequeñas) y el resto de columnas queda con su altura propia.
+- **Mi semana:** "Áreas de vida · real vs. mínimo" y "Metas · esta semana" van lado a lado en escritorio.
+- **Mi día con horas:** cada fila con hora muestra su hora (9, 15:30…) sobre la línea de tiempo; el rango (09:00–10:00) pasó a la segunda línea.
+- **Arrastrar en Mi día (escritorio):** bloque sobre bloque = intercambian horarios (conservan duración; no aplica a reuniones, bloques hechos ni al que está en marcha); tarea sobre una fila = la tarea toma esa hora; cualquier fila sobre ‹ / Hoy / › = pasa a ese día (solo hoy o futuro). En celular se usan ▲▼ y la vista Mi semana (↦).
+- **Menú:** Inicio, Metas, Mi semana, Áreas de vida y Proyectos quedan visibles; Más contiene Análisis e Historial (Historial incluye la vista hora por hora).
