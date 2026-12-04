@@ -108,3 +108,10 @@
 - **Timeline** pasó a ser una pestaña dentro de **Historial** ("Hora por hora"). Ya no es una pantalla aparte; `goPage('tl')` abre esa pestaña.
 - **Frases guía** bajo el título de Metas, Mi semana, Áreas, Proyectos e Historial para ubicarse: Áreas = partes de la vida donde inviertes tiempo; Proyectos = en qué trabajas exactamente, dentro de un área.
 - **Mi semana (escritorio):** la página usa el ancho completo (hasta 1560 px), los días tienen más aire y cada tarea ocupa menos alto (hora arriba, título, y estrella/mover a la derecha).
+
+## v5.2 · Inicio con jerarquía
+
+- **Inicio (escritorio):** izquierda grande = Para hoy + Lo importante + Mi día (con borde destacado); centro = Ahora (compacto si no hay nada corriendo) + Otras actividades + Registro manual; derecha = "Para no olvidar esta semana".
+- **"Para no olvidar esta semana":** muestra hasta 3 áreas con mínimo semanal a las que aún les falta tiempo (mínimo − registrado − ya agendado en bloques de trabajo de hoy a domingo; para días sin bloques propios se usa la plantilla). Cada una tiene "＋ Hacerle espacio hoy", que crea una tarea de hoy con esa área; si ya hay algo de esa área hoy, muestra "Ya hay algo para hoy". Para que aparezca un área (ej. Familia) hay que ponerle un mínimo semanal en Áreas.
+- **Mis metas** ya no está en el Inicio: viven en la pestaña Metas. **"Tu día en resumen"** (gráfico circular) ya no está en el Inicio: está en Análisis (Más).
+- En móvil "Para no olvidar esta semana" empieza abierto; "Otras actividades y registro manual" empieza cerrado.

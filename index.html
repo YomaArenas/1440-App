@@ -755,6 +755,20 @@ b,strong{font-weight:500}
   body:not(.fo-split) .hm-grid .hm-mid .split{display:none!important}body:not(.fo-side) .hm-side{display:none}body:not(.fo-dash) #miniDash{display:none}
   .hm-grid>.fold-hd{order:6}#miniDash{margin-top:.6rem!important}
 }
+
+/* v5.2 inicio con jerarquía */
+@media(max-width:1024px){.hm-side .sec-lbl{display:none}}
+#homeGoals,#miniDash,.fold-hd[onclick*="dash"]{display:none!important}
+.ws-row .btn{margin-top:.4rem}.ws-ok{font-size:.8rem;color:var(--ok);margin-top:.35rem}
+#nowCard:not(.run) .nw-bar{display:none}
+.hm-side .card,.hm-mid .nw-card,.hm-mid .qt-card{background:transparent;border-color:var(--bdr)}
+.pl-card{box-shadow:0 0 0 1px rgba(90,169,201,.35)}.pl-hd b{font-size:1.2rem;font-weight:600}
+@media(min-width:1025px){
+  .hm-grid{grid-template-columns:minmax(420px,1.3fr) minmax(0,1fr) 300px!important}
+  .hm-mid .split{flex:0 0 auto!important;min-height:0!important}
+  .hm-mid .qt-card{overflow:visible}
+  #nowCard:not(.run){padding:.9rem 1.1rem}
+}
 </style>
 </head>
 <body>
@@ -945,7 +959,7 @@ b,strong{font-weight:500}
         </div>
           </section>
           <section id="planCol"></section>
-          <button class="fold-hd fh-side" onclick="foldTog('side')" aria-label="Mostrar u ocultar">📊 Tu semana y mis metas <i>▾</i></button>
+          <button class="fold-hd fh-side" onclick="foldTog('side')" aria-label="Mostrar u ocultar">📌 Para no olvidar esta semana <i>▾</i></button>
           <section class="hm-side">
             <div class="card blk" id="wkSide" style="margin:0"></div>
             <div class="card blk" id="homeGoals"></div>
@@ -3526,6 +3540,36 @@ renderBoard=function(){
   const as=db.areas.filter(a=>a.color);
   if(as.length)box.insertAdjacentHTML('beforeend','<div class="bd-leg">'+as.map(a=>'<span><i style="background:'+a.color+'"></i>'+escH(a.name)+'</span>').join('')+'</div>');
 };
+
+/* ══ 1440 · v5.2 · "Para no olvidar esta semana" ══ */
+renderWeekSide=function(){
+  const box=$('wkSide');if(!box||!user)return;
+  const wkS=weekStart(),wkE=addDays(wkS,6),td=today(),n=nowMin();
+  const sched=a=>{
+    let m=dayBlocks(td).filter(b=>b.status==='pending'&&b.kind==='work'&&b.category_id===a.id&&b.end_min>n).reduce((s,b)=>s+b.end_min-Math.max(b.start_min,n),0);
+    for(let d=addDays(td,1);d<=wkE;d=addDays(d,1)){
+      const src=db.plan.some(b=>b.date===d)?dayBlocks(d).filter(b=>b.status==='pending'):tplBlocks(dowOf(d));
+      m+=src.filter(b=>b.kind==='work'&&b.category_id===a.id).reduce((s,b)=>s+b.end_min-b.start_min,0)}
+    return m};
+  const all=db.areas.filter(a=>+a.weekly_min_hours>0).map(a=>{
+    const done=db.entries.filter(e=>e.type!=='sleep'&&inR(e.date,wkS,wkE)&&entryArea(e)===a.id).reduce((s,e)=>s+eMin(e),0),sch=sched(a),min=a.weekly_min_hours*60;
+    return{a,done,sch,min,miss:min-done-sch}});
+  const rows=all.filter(r=>r.miss>14).sort((x,y)=>y.miss-x.miss).slice(0,3);
+  let h='<div class="sec-lbl"><span>📌 Para no olvidar esta semana</span></div>';
+  if(!all.length)h+='<p class="empty">Ponle un mínimo semanal a tus áreas (por ejemplo Familia) y aquí te recuerdo cuáles no has atendido. <button class="btn btn-ghost btn-xs" onclick="goPage(\'areas\')">Ir a Áreas</button></p>';
+  else if(!rows.length)h+='<p class="empty">¡Vas bien! Todas tus áreas tienen su tiempo esta semana.</p>';
+  else h+=rows.map(r=>{
+    const has=db.tasks.some(t=>t.date===td&&t.category_id===r.a.id&&t.status!=='cancelled');
+    return'<div class="ws-row"><div class="l"><b style="font-weight:500">'+escH((r.a.icon||'')+' '+r.a.name)+'</b><span>faltan '+fmtM(r.miss)+'</span></div>'
+     +'<div class="bar"><u style="left:0;width:'+Math.min(100,(r.done+r.sch)/r.min*100)+'%"></u><i style="width:'+Math.min(100,r.done/r.min*100)+'%"></i></div>'
+     +(has?'<div class="ws-ok">✓ Ya hay algo para hoy</div>':'<button class="btn btn-ghost btn-xs" onclick="areaSpace(\''+r.a.id+'\')">＋ Hacerle espacio hoy</button>')+'</div>'}).join('');
+  box.innerHTML=h;
+};
+function areaSpace(aid){const a=areaById(aid);if(!a)return;openTask('',today());$('tkArea').value=aid;$('tkTitle').value='Tiempo para '+a.name;$('tkTitle').focus()}
+const _fi=foldInit;
+foldInit=function(){['split','side'].forEach(k=>{let v=null;try{v=localStorage.getItem('1440_fo_'+k)}catch{}document.body.classList.toggle('fo-'+k,v===null?k==='side':v==='1')});document.querySelectorAll('.fold-hd').forEach(b=>{const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1];b.classList.toggle('open',document.body.classList.contains('fo-'+k))})};
+foldTog=function(k){const o=!document.body.classList.contains('fo-'+k);try{localStorage.setItem('1440_fo_'+k,o?'1':'0')}catch{}foldInit()};
+foldInit();renderWeekSide();
 </script>
 </body>
 </html>
