@@ -123,3 +123,9 @@
 - **Mi día con horas:** cada fila con hora muestra su hora (9, 15:30…) sobre la línea de tiempo; el rango (09:00–10:00) pasó a la segunda línea.
 - **Arrastrar en Mi día (escritorio):** bloque sobre bloque = intercambian horarios (conservan duración; no aplica a reuniones, bloques hechos ni al que está en marcha); tarea sobre una fila = la tarea toma esa hora; cualquier fila sobre ‹ / Hoy / › = pasa a ese día (solo hoy o futuro). En celular se usan ▲▼ y la vista Mi semana (↦).
 - **Menú:** Inicio, Metas, Mi semana, Áreas de vida y Proyectos quedan visibles; Más contiene Análisis e Historial (Historial incluye la vista hora por hora).
+
+## v5.4 · Áreas y proyectos en una sola pantalla
+
+- La pantalla "Proyectos" ya no existe en el menú; los proyectos se ven y se crean dentro de cada área en "Áreas y proyectos" (abiertas por defecto). `goPage('projects')` lleva a esa pantalla.
+- Cada área muestra su avance de la semana ("Esta semana 1h de 5h") con una barra; sin mínimo muestra "sin mínimo".
+- Salud (gimnasio, consultas médicas) y Rutina y descanso (aseo, dormir, cuidado personal) siguen siendo áreas separadas.
