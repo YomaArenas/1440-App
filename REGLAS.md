@@ -162,3 +162,9 @@
 - **Inicio en escritorio:** Mi día ocupa la columna izquierda desde arriba. En el centro: Para hoy, Lo importante, Ahora y Otras cosas. En la derecha: la barra para anotar (arriba) y "Para no olvidar esta semana". En celular la barra de anotar sigue arriba, de ancho completo.
 - **Calendario ajustado:** muestra desde una hora antes de lo primero hasta una hora después de lo último (mínimo 8 horas; incluye la hora actual si es hoy) y ajusta el alto de cada hora para que el día quepa sin desplazarse; si es demasiado largo, se desplaza. El botón "Día completo" muestra 6:00–24:00.
 - **Estilo propio:** bloques con degradado del color del área, esquinas redondeadas y franja de color; tareas y recordatorios como píldoras doradas; media hora con línea punteada; lo ya pasado del día se oscurece; la hora actual va en una línea coral con su hora.
+
+## v7.2 · Aprovechar el espacio, anotar con varias líneas
+
+- **Sin espacio muerto:** el Inicio usa todo el alto de la pantalla; el calendario de Mi día se estira hasta llenar su tarjeta y ajusta el alto de las horas a ese espacio. Registro manual y el resto del centro quedan siempre visibles.
+- **Anotar:** la caja es de 2 líneas y crece hasta 3. Enter guarda; Shift+Enter hace un salto de línea (al guardar se une como un solo texto).
+- **Otras cosas que estás haciendo (escritorio):** áreas y proyectos como cápsulas compactas, con borde fino y sin relleno, para que llamen menos la atención.
