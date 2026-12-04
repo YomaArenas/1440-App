@@ -147,3 +147,12 @@
 - Al arrastrar un bloque o una tarea con hora en Mi día aparecen recuadros punteados "Soltar aquí · libre 11:00–12:30" en cada hueco del día (desde las 6:00 hasta las 23:30). Al soltar se pregunta la hora exacta (ej. 6pm, 18:00); el bloque conserva su duración y la tarea toma esa hora.
 - Si el nuevo horario se cruza con otro bloque, se mueve igual y se avisa con cuál se cruza. Un bloque ya hecho no se mueve. Si no cabe antes de las 23:59, se acorta.
 - Soltar sobre otro bloque sigue intercambiando horarios. En celular no hay arrastre: se toca el bloque y se cambia la hora en el editor.
+
+## v7.0 · Mi día como calendario por horas
+
+- Mi día tiene dos vistas: **Horas** (por defecto, tipo Google Calendar) y **Lista** (la de antes). Se cambia con el interruptor arriba del tablero y se recuerda.
+- Horas: eje de 6:00 a 24:00 (empieza antes si hay algo más temprano), línea roja con la hora actual, color por área, y los bloques que se cruzan se reparten lado a lado. La vista abre cerca de la hora actual.
+- **Mover:** arrastra un bloque o tarea y suéltalo en otra hora (se ajusta a tramos de 15 min; conserva la duración). **Cambiar duración:** arrastra la rayita de abajo de un bloque. **Crear:** toca un espacio vacío (abre un bloque nuevo a esa hora). **Editar:** toca el bloque o la tarea.
+- En celular se arrastra con **toque largo** (mantén presionado un instante) y luego mueve; un toque corto abre el editor y arrastrar rápido desplaza la pantalla.
+- Cada elemento tiene ☆ (importante), ✓ (ya lo hice / hecha) y ▶ (empezar, solo bloques). Las tareas sin hora aparecen arriba como "Sin hora" y se abren para ponerles hora.
+- Si el nuevo horario se cruza con otro bloque, se mueve igual y se avisa con cuál.
