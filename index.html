@@ -785,6 +785,37 @@ b,strong{font-weight:500}
 /* v5.4 áreas y proyectos en una sola pantalla */
 .area-wk{margin-top:.35rem;font-size:.8rem;color:var(--t3);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.area-wk .bar2{width:90px;height:5px;border-radius:9px;background:var(--bg3);overflow:hidden}.area-wk .bar2 i{display:block;height:100%;border-radius:9px}
 .area-body .proj-stack:empty::after{content:'Aún no hay proyectos en esta área';color:var(--t3);font-size:.85rem}
+
+/* v6.0 refinamiento visual (misma paleta y tipografías) */
+body{font-variant-numeric:tabular-nums}
+*{scrollbar-width:thin;scrollbar-color:rgba(130,150,190,.28) transparent}
+:focus-visible{outline:2px solid rgba(111,180,209,.55);outline-offset:2px;border-radius:8px}
+[data-theme="dark"] body{background-image:radial-gradient(1100px 480px at 72% -12%,rgba(110,152,220,.10),transparent 62%)}
+[data-theme="dark"] .hdr{background:rgba(18,24,38,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-theme="dark"] .card,[data-theme="dark"] .pl-card,[data-theme="dark"] .nw-card,[data-theme="dark"] .av-card,[data-theme="dark"] .im-card,[data-theme="dark"] .bd-day{
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 55%),var(--bg2);border:1px solid rgba(130,150,190,.14);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 32px -16px rgba(0,0,0,.55)}
+[data-theme="dark"] .pl-card{border-color:rgba(111,180,209,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -18px rgba(0,0,0,.6)}
+[data-theme="dark"] .im-card{border-color:rgba(227,184,98,.38)}
+[data-theme="dark"] .hm-side .card,[data-theme="dark"] .hm-mid .qt-card{box-shadow:none;background:transparent}
+.sec-lbl,.av-hd,.qt-lbl,.nw-lbl{font-size:.7rem!important;letter-spacing:.13em!important;font-weight:600!important;color:var(--t3)!important}
+.av-hd{display:flex;align-items:center;gap:.5rem}.av-hd::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0}.im-card .av-hd::before{background:var(--warn)}
+.av-hd small{margin-left:auto;letter-spacing:0;text-transform:none;font-size:.8rem;color:var(--t2)}
+.page-title{letter-spacing:-.015em}
+[data-theme="dark"] .pb{background:rgba(255,255,255,.035);border:1px solid rgba(130,150,190,.10);border-left-width:3px;border-radius:12px;transition:background .15s,transform .15s}
+[data-theme="dark"] .pb:hover{background:rgba(255,255,255,.065)}
+.pb .pbt{font-weight:500}.pb .pbs{color:var(--t3);font-size:.8rem}
+.btn{box-shadow:none!important;letter-spacing:.005em;transition:transform .15s,filter .15s,background .15s,border-color .15s}
+.btn:not(.btn-ghost):not(.btn-del):hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(130,150,190,.28)}.btn-ghost:hover{background:rgba(111,180,209,.08);border-color:rgba(111,180,209,.55)}
+.qa-bar input{height:50px;border-radius:15px;padding:0 1.1rem;font-size:1rem}.qa-bar .btn{height:50px;width:50px;padding:0;border-radius:15px}
+[data-theme="dark"] .qa-bar input{background:var(--bg2);border:1px solid rgba(130,150,190,.2)}.qa-bar input:focus{border-color:rgba(111,180,209,.7);box-shadow:0 0 0 4px rgba(111,180,209,.12)}
+#nowCard:not(.run) .nw-note{display:none}
+#nowCard:not(.run){min-height:0!important;flex:0 0 auto!important;height:auto!important}.nw-top{margin-bottom:.9rem}
+[data-theme="dark"] .rm-card{background:transparent;border:1px dashed rgba(130,150,190,.3)}
+.bd-it,.g-card,.qt-item{border-radius:12px}
+[data-theme="dark"] .bd-it{background:rgba(255,255,255,.04);border-color:rgba(130,150,190,.12)}
+.fold-hd{border-radius:16px;background:transparent}
+@media(max-width:600px){.pb{gap:.3rem!important;padding:.5rem .5rem .5rem .6rem!important}.pb>div:first-of-type{min-width:0;flex:1}.pb .pbt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pb .pb-go,.pb .pb-ok{width:26px!important;height:26px!important}.pb .tk-st{padding:0;min-width:20px}.pb .pbd{display:none}.pb .pbs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -939,10 +970,10 @@ b,strong{font-weight:500}
           <section class="hm-mid">
             <div id="sleepCard"></div>
             <div class="nw-card" id="nowCard"></div>
-            <button class="fold-hd" onclick="foldTog('split')" aria-label="Mostrar u ocultar">⚡ Otras actividades y registro manual <i>▾</i></button>
+            <button class="fold-hd" onclick="foldTog('split')" aria-label="Mostrar u ocultar">Otras actividades y registro manual <i>▾</i></button>
             <div class="split">
           <div class="qt-card card" style="border-radius:16px">
-            <div class="qt-lbl">⚡ Otras cosas que estás haciendo</div>
+            <div class="qt-lbl">Otras cosas que estás haciendo</div>
             <div class="qt-grid" id="qtG"></div>
           </div>
           <div class="rm-card glass" onclick="openM('manM')">
@@ -974,7 +1005,7 @@ b,strong{font-weight:500}
         </div>
           </section>
           <section id="planCol"></section>
-          <button class="fold-hd fh-side" onclick="foldTog('side')" aria-label="Mostrar u ocultar">📌 Para no olvidar esta semana <i>▾</i></button>
+          <button class="fold-hd fh-side" onclick="foldTog('side')" aria-label="Mostrar u ocultar">Para no olvidar esta semana <i>▾</i></button>
           <section class="hm-side">
             <div class="card blk" id="wkSide" style="margin:0"></div>
             <div class="card blk" id="homeGoals"></div>
@@ -1015,7 +1046,7 @@ b,strong{font-weight:500}
       </div>
 
       <div class="page" id="page-areas">
-        <div class="page-title">📁 Áreas y proyectos
+        <div class="page-title">Áreas y proyectos
           <div style="margin-left:auto;display:flex;gap:.5rem">
             <button class="btn btn-ghost btn-sm" onclick="reorganizeAreas()">🧩 Ordenar áreas</button>
             <button class="btn btn-ghost btn-sm" onclick="openNewArea()">+ Área</button>
@@ -1028,7 +1059,7 @@ b,strong{font-weight:500}
 
       <!-- HISTORIAL -->
       <div class="page" id="page-hist">
-        <div class="page-title">📋 Historial
+        <div class="page-title">Historial
           <div style="margin-left:auto;display:flex;gap:.4rem">
             <button class="btn btn-ghost btn-xs" onclick="exportCSV()">CSV</button>
             <button class="btn btn-ghost btn-xs" onclick="openM('pdfM')">PDF</button>
@@ -1081,7 +1112,7 @@ b,strong{font-weight:500}
 
       <!-- METAS -->
       <div class="page" id="page-goals">
-        <div class="page-title">🏁 Metas del trimestre
+        <div class="page-title">Metas del trimestre
           <div style="margin-left:auto;display:flex;gap:.5rem">
             <button class="btn btn-sm" onclick="openGoal()">+ Meta</button>
           </div>
@@ -1094,7 +1125,7 @@ b,strong{font-weight:500}
 
       <!-- SEMANA -->
       <div class="page" id="page-review">
-        <div class="page-title">🗓️ Mi semana
+        <div class="page-title">Mi semana
           <div class="wk-nav">
             <button class="ibtn" onclick="wkShift(-1)" aria-label="Semana anterior">‹</button>
             <span id="wkLbl" style="font-size:.9375rem;font-weight:500;color:var(--t2)"></span>
@@ -3274,12 +3305,12 @@ function avisosHtml(ds){
   const rem=tkPend().filter(t=>t.date===td&&t.kind==='reminder'),over=tkPend().filter(t=>t.date&&t.date<td);
   if(!rem.length&&!over.length)return'';
   const row=(t,late)=>'<div class="av-r'+(late?' late':'')+'"><button class="tk-ck" aria-label="Hecha" onclick="taskToggle(\''+t.id+'\')"></button><div class="tk-b" onclick="openTask(\''+t.id+'\')"><div class="pbt">'+(t.kind==='reminder'?'🔔 ':'')+(t.time_min!=null?hhmm(t.time_min)+' · ':'')+escH(t.title)+'</div>'+(late?'<div class="pbs">venció '+fmtDay(t.date)+'</div>':'')+'</div>'+(late?'<button class="btn btn-ghost btn-xs" onclick="taskMove(\''+t.id+'\',0)">Hoy</button>':'')+'</div>';
-  return'<div class="av-card"><div class="av-hd">🔔 Para hoy</div>'+rem.map(t=>row(t,0)).join('')+over.map(t=>row(t,1)).join('')+'</div>';
+  return'<div class="av-card"><div class="av-hd">Para hoy</div>'+rem.map(t=>row(t,0)).join('')+over.map(t=>row(t,1)).join('')+'</div>';
 }
 function impHtml(ds){
   const it=importantItems(ds),done=it.filter(i=>i.done).length;
   const rows=it.map(i=>'<div class="im-r'+(i.done?' on':'')+'"><button class="tk-ck'+(i.done?' on':'')+'" aria-label="Marcar" onclick="impToggle(\''+i.k+'\',\''+i.id+'\')">'+(i.done?'✓':'')+'</button><span>'+escH(i.title)+'</span></div>').join('');
-  return'<div class="im-card"><div class="av-hd">⭐ Lo importante <small>'+(it.length?done+' de '+it.length:'elige hasta 3')+'</small></div>'+(rows||'<div class="im-empty">Marca con ☆ (o en un bloque) hasta 3 cosas que hagan que hoy valga la pena.</div>')+'</div>';
+  return'<div class="im-card"><div class="av-hd">Lo importante <small>'+(it.length?done+' de '+it.length:'elige hasta 3')+'</small></div>'+(rows||'<div class="im-empty">Marca con ☆ (o en un bloque) hasta 3 cosas que hagan que hoy valga la pena.</div>')+'</div>';
 }
 const _rp4=renderPlan;
 renderPlan=function(){
@@ -3486,7 +3517,7 @@ function habBoard(){
   const hs=habList();if(!hs.length)return'';
   const wk={start:weekStart(),end:addDays(weekStart(),6)},td=today();
   const dn=hs.filter(g=>habitDays(g,wk).has(td)).length;
-  return'<div class="g-area"><div class="g-area-h">🌱 Hábitos <span class="pill mute">'+dn+'/'+hs.length+' hoy</span></div><div class="g-list">'+hs.map(g=>{
+  return'<div class="g-area"><div class="g-area-h">Hábitos <span class="pill mute">'+dn+'/'+hs.length+' hoy</span></div><div class="g-list">'+hs.map(g=>{
     const set=habitDays(g,wk);
     return'<div class="g-card card"><div class="g-top"><div class="g-title">'+escH(g.title)+'</div><div class="g-acts"><button class="ibtn" onclick="openGoal(\''+g.id+'\')" title="Editar">✎</button></div></div>'
      +'<div class="g-meta"><span>'+set.size+' de '+(g.target||7)+' días esta semana</span><span>🔥 '+habStreak(g)+' seguidos</span></div>'
@@ -3571,7 +3602,7 @@ renderWeekSide=function(){
     const done=db.entries.filter(e=>e.type!=='sleep'&&inR(e.date,wkS,wkE)&&entryArea(e)===a.id).reduce((s,e)=>s+eMin(e),0),sch=sched(a),min=a.weekly_min_hours*60;
     return{a,done,sch,min,miss:min-done-sch}});
   const rows=all.filter(r=>r.miss>14).sort((x,y)=>y.miss-x.miss).slice(0,3);
-  let h='<div class="sec-lbl"><span>📌 Para no olvidar esta semana</span></div>';
+  let h='<div class="sec-lbl"><span>Para no olvidar esta semana</span></div>';
   if(!all.length)h+='<p class="empty">Ponle un mínimo semanal a tus áreas (por ejemplo Familia) y aquí te recuerdo cuáles no has atendido. <button class="btn btn-ghost btn-xs" onclick="goPage(\'areas\')">Ir a Áreas</button></p>';
   else if(!rows.length)h+='<p class="empty">¡Vas bien! Todas tus áreas tienen su tiempo esta semana.</p>';
   else h+=rows.map(r=>{

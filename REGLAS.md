@@ -134,3 +134,10 @@
 
 - Los editores de tareas y de bloques tienen el botón "📅 Google Calendar". Abre Google Calendar con el evento ya lleno (título, día, hora, duración); se confirma con "Guardar" allá. No se conecta a tu cuenta y no se sincroniza: si luego mueves la tarea en 1440, el evento de Google no cambia.
 - Duración: los bloques usan la suya; tareas con hora, 1 hora; recordatorios, 15 min; sin hora, evento de todo el día. Bloques de plantilla (sin día) no se pueden enviar.
+
+## v6.0 · Refinamiento visual
+
+- Misma paleta y tipografías; solo cambian superficies, espacios y jerarquía. Tarjetas con un degradado muy suave y borde fino; Mi día con borde azul y Lo importante con borde dorado como únicos acentos.
+- Menos emojis: los títulos de secciones y de pantallas ya no los llevan (los íconos de las áreas que pones tú se mantienen). Las etiquetas de sección son pequeñas y apagadas; "Para hoy" y "Lo importante" llevan un punto de color.
+- Botones sin brillo exagerado; los secundarios tienen borde fino. Barra de anotar más alta y con foco suave.
+- Ahora, cuando no hay nada corriendo, es una tarjeta compacta. En celular, las filas de Mi día muestran título y rango en una línea, y siempre se ve la estrella.
