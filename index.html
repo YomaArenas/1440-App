@@ -816,6 +816,10 @@ body{font-variant-numeric:tabular-nums}
 [data-theme="dark"] .bd-it{background:rgba(255,255,255,.04);border-color:rgba(130,150,190,.12)}
 .fold-hd{border-radius:16px;background:transparent}
 @media(max-width:600px){.pb{gap:.3rem!important;padding:.5rem .5rem .5rem .6rem!important}.pb>div:first-of-type{min-width:0;flex:1}.pb .pbt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pb .pb-go,.pb .pb-ok{width:26px!important;height:26px!important}.pb .tk-st{padding:0;min-width:20px}.pb .pbd{display:none}.pb .pbs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+/* v6.1 soltar en huecos de Mi día */
+.pb-gap{display:none;margin:.2rem 0;border:1.5px dashed rgba(111,180,209,.5);border-radius:10px;padding:.4rem .6rem;font-size:.78rem;color:var(--cyan);text-align:center;transition:background .12s}
+#planCol.dnd .pb-gap{display:block}.pb-gap.dropt{background:rgba(111,180,209,.16);border-style:solid}
 </style>
 </head>
 <body>
@@ -2635,6 +2639,15 @@ doLogout=function(){document.title='1440';db.goals=[];db.logs=[];db.reviews=[];d
   </div>
 </div>
 
+<div class="overlay" id="tmM">
+  <div class="modal"><div class="mhd"><h2>Mover a otra hora</h2><button class="mclose" onclick="closeM('tmM')">×</button></div>
+    <div class="g-meta" id="tmN" style="color:var(--t1);margin-bottom:.4rem"></div>
+    <div class="g-meta" id="tmH" style="margin-bottom:.8rem"></div>
+    <div class="fg"><label for="tmT">Nueva hora de inicio</label><input type="text" id="tmT" inputmode="numeric" placeholder="ej: 6pm, 18:00, 1830" onkeydown="if(event.key==='Enter')tmGo()"></div>
+    <div class="mbtns"><button class="btn btn-ghost" onclick="closeM('tmM')">Cancelar</button><button class="btn" onclick="tmGo()">Mover</button></div>
+  </div>
+</div>
+
 <div class="overlay" id="mvM">
   <div class="modal"><div class="mhd"><h2>Mover a otro día</h2><button class="mclose" onclick="closeM('mvM')">×</button></div>
     <div class="g-meta" id="mvT" style="margin-bottom:.75rem;color:var(--t1)"></div>
@@ -3700,6 +3713,54 @@ function gcalBlock(){
   const nm=$('pbTitle').value.trim()||(b?blkName(b):'Bloque');
   gcalOpen(nm,ds,sm,em>sm?em:sm+60,($('pbKind').value==='meeting'?'Reunión':'Bloque')+' de 1440');
 }
+
+/* ══ 1440 · v6.1 · Mover a cualquier hora arrastrando a un hueco ══ */
+let _tm=null;
+const _rp9=renderPlan;
+renderPlan=function(){
+  _rp9();const box=$('planCol');if(!box||!user)return;
+  box.querySelectorAll('.pb-gap').forEach(g=>g.remove());
+  const rows=[...box.querySelectorAll('.pl-list .pb[data-s]')];if(!rows.length)return;
+  const gap=(a,b)=>{const g=document.createElement('div');g.className='pb-gap';g.dataset.a=a;g.dataset.b=b;g.textContent='Soltar aquí · libre '+hhmm(a)+'–'+hhmm(b);return g};
+  let prev=360;
+  rows.forEach(r=>{
+    const st=+r.dataset.s,b=r.dataset.id?db.plan.find(x=>x.id===r.dataset.id):null,en=b?b.end_min:st+15;
+    if(st-prev>=15)r.before(gap(prev,st));
+    prev=Math.max(prev,en);
+  });
+  if(1410-prev>=15)rows[rows.length-1].after(gap(prev,1410));
+};
+(function(){
+  const box=$('planCol');if(!box)return;
+  box.addEventListener('dragstart',()=>setTimeout(()=>box.classList.add('dnd'),0));
+  box.addEventListener('dragend',()=>box.classList.remove('dnd','x'));
+  box.addEventListener('dragover',e=>{const g=e.target.closest&&e.target.closest('.pb-gap');if(g&&_pd){e.preventDefault();box.querySelectorAll('.dropt').forEach(x=>x.classList.remove('dropt'));g.classList.add('dropt')}});
+  box.addEventListener('drop',e=>{
+    const g=e.target.closest&&e.target.closest('.pb-gap');if(!g||!_pd)return;
+    e.preventDefault();e.stopImmediatePropagation();const d=_pd;_pd=null;box.classList.remove('dnd');g.classList.remove('dropt');
+    tmOpen(d,+g.dataset.a,+g.dataset.b);
+  },true);
+})();
+function tmOpen(d,a,b){
+  const it=d.k==='t'?db.tasks.find(x=>x.id===d.id):db.plan.find(x=>x.id===d.id);if(!it)return;
+  if(d.k==='b'&&it.status==='done')return showToast('Ese bloque ya está hecho',true);
+  _tm={d,a,b};
+  $('tmN').textContent=d.k==='t'?it.title:blkName(it);
+  $('tmH').textContent='Hueco libre de '+hhmm(a)+' a '+hhmm(b)+(d.k==='b'?' · dura '+fmtM(it.end_min-it.start_min):'');
+  $('tmT').value=hhmm(a);openM('tmM');setTimeout(()=>{$('tmT').focus();$('tmT').select()},50);
+}
+async function tmGo(){
+  const sm=parseHora($('tmT').value);if(sm==null)return showToast('Revisa la hora',true);
+  const d=_tm&&_tm.d;if(!d)return;closeM('tmM');
+  if(d.k==='t'){await upsertTask(d.id,{time_min:sm});return showToast('Tarea a las '+hhmm(sm)+' ✓')}
+  const b=db.plan.find(x=>x.id===d.id);if(!b)return;
+  const e=Math.min(1439,sm+(b.end_min-b.start_min));if(e<=sm)return showToast('No cabe en el día',true);
+  const{error}=await sb.from('plan_blocks').update({start_min:sm,end_min:e}).eq('id',b.id);if(error)return pbErr(error);
+  b.start_min=sm;b.end_min=e;
+  const c=dayBlocks(b.date).find(x=>x.id!==b.id&&x.status!=='moved'&&x.start_min<e&&x.end_min>sm);
+  planRefresh();showToast(c?'Movido a las '+hhmm(sm)+'. Ojo: se cruza con «'+blkName(c)+'»':'Movido a las '+hhmm(sm)+' ✓',!!c);
+}
+renderPlan();
 </script>
 </body>
 </html>

@@ -141,3 +141,9 @@
 - Menos emojis: los títulos de secciones y de pantallas ya no los llevan (los íconos de las áreas que pones tú se mantienen). Las etiquetas de sección son pequeñas y apagadas; "Para hoy" y "Lo importante" llevan un punto de color.
 - Botones sin brillo exagerado; los secundarios tienen borde fino. Barra de anotar más alta y con foco suave.
 - Ahora, cuando no hay nada corriendo, es una tarjeta compacta. En celular, las filas de Mi día muestran título y rango en una línea, y siempre se ve la estrella.
+
+## v6.1 · Mover a cualquier hora en Mi día
+
+- Al arrastrar un bloque o una tarea con hora en Mi día aparecen recuadros punteados "Soltar aquí · libre 11:00–12:30" en cada hueco del día (desde las 6:00 hasta las 23:30). Al soltar se pregunta la hora exacta (ej. 6pm, 18:00); el bloque conserva su duración y la tarea toma esa hora.
+- Si el nuevo horario se cruza con otro bloque, se mueve igual y se avisa con cuál se cruza. Un bloque ya hecho no se mueve. Si no cabe antes de las 23:59, se acorta.
+- Soltar sobre otro bloque sigue intercambiando horarios. En celular no hay arrastre: se toca el bloque y se cambia la hora en el editor.
