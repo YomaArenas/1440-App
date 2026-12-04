@@ -107,3 +107,4 @@
 - **Inicio en móvil:** siempre visibles la barra de anotar, Para hoy, Lo importante, Mi día, Ahora y los minutos que quedan. Plegados por defecto (se recuerda lo que abras): "Otras actividades y registro manual", "Tu semana y mis metas" y "Tu día en resumen".
 - **Timeline** pasó a ser una pestaña dentro de **Historial** ("Hora por hora"). Ya no es una pantalla aparte; `goPage('tl')` abre esa pestaña.
 - **Frases guía** bajo el título de Metas, Mi semana, Áreas, Proyectos e Historial para ubicarse: Áreas = partes de la vida donde inviertes tiempo; Proyectos = en qué trabajas exactamente, dentro de un área.
+- **Mi semana (escritorio):** la página usa el ancho completo (hasta 1560 px), los días tienen más aire y cada tarea ocupa menos alto (hora arriba, título, y estrella/mover a la derecha).
